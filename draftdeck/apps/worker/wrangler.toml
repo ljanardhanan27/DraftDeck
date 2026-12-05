@@ -1,0 +1,7 @@
+name = "draftdeck-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+# Set BRAWL_API_TOKEN via: npx wrangler secret put BRAWL_API_TOKEN

@@ -1,0 +1,830 @@
+[
+  {
+    "id": 15000005,
+    "name": "Shooting Star",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 5,
+      "bushDensity": 2,
+      "wallDensity": 1,
+      "waterPresence": 3
+    }
+  },
+  {
+    "id": 15000007,
+    "name": "Hard Rock Mine",
+    "mode": "gemGrab",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 4,
+      "wallDensity": 3,
+      "waterPresence": 1
+    }
+  },
+  {
+    "id": 15000010,
+    "name": "Double Swoosh",
+    "mode": "gemGrab",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 2,
+      "bushDensity": 5,
+      "wallDensity": 3,
+      "waterPresence": 1
+    }
+  },
+  {
+    "id": 15000018,
+    "name": "Kaboom Canyon",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000019,
+    "name": "Safe Zone",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000022,
+    "name": "Hideout",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000024,
+    "name": "Backyard Bowl",
+    "mode": "brawlBall",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 4,
+      "bushDensity": 2,
+      "wallDensity": 2,
+      "waterPresence": 1
+    }
+  },
+  {
+    "id": 15000025,
+    "name": "Pinhole Punt",
+    "mode": "brawlBall",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 4,
+      "waterPresence": 1
+    }
+  },
+  {
+    "id": 15000053,
+    "name": "Safe Zone",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 4,
+      "bushDensity": 2,
+      "wallDensity": 2,
+      "waterPresence": 4
+    }
+  },
+  {
+    "id": 15000072,
+    "name": "Bridge Too Far",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000082,
+    "name": "Layer Cake",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000083,
+    "name": "Dry Season",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000137,
+    "name": "Pit Stop",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000295,
+    "name": "No Excuses",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000300,
+    "name": "Ring of Fire",
+    "mode": "hotZone",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 4,
+      "bushDensity": 3,
+      "wallDensity": 2,
+      "waterPresence": 1
+    }
+  },
+  {
+    "id": 15000367,
+    "name": "Goldarm Gulch",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000368,
+    "name": "Belle's Rock",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 2,
+      "wallDensity": 4,
+      "waterPresence": 1
+    }
+  },
+  {
+    "id": 15000429,
+    "name": "Deep End",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000440,
+    "name": "Flaring Phoenix",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000502,
+    "name": "Flowing Springs",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000528,
+    "name": "New Perspective",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000548,
+    "name": "Out In The Open",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000553,
+    "name": "Dont Turn Around",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000554,
+    "name": "Side By Side",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000581,
+    "name": "Healthy Middle Ground",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000703,
+    "name": "New Horizons",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000734,
+    "name": "Four Levels",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000882,
+    "name": "H For...",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000900,
+    "name": "Gg 2.0",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000933,
+    "name": "Plain Text",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15000935,
+    "name": "Brace For Impact",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001018,
+    "name": "Double Decker",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001019,
+    "name": "Streets With No Name",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001024,
+    "name": "Subway Turfers",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001058,
+    "name": "Think Ahead",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001059,
+    "name": "Call Of The Water",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001062,
+    "name": "Zip Zap Zoom",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001063,
+    "name": "Corner Cave",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001067,
+    "name": "Starrburst",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001095,
+    "name": "Party For You",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001096,
+    "name": "A Ballad About Minced Cutlets",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001098,
+    "name": "All Things Wicked",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001099,
+    "name": "Photic Doom",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001127,
+    "name": "Chivalry",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001169,
+    "name": "Aridity",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001170,
+    "name": "Quintillion",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001173,
+    "name": "Konnakol",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001175,
+    "name": "Wall Hugging",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001176,
+    "name": "Choral Chambers",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001179,
+    "name": "Pinned Down",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001206,
+    "name": "Tuning Fork",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001207,
+    "name": "Perpetual Motion",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001210,
+    "name": "Opening Move",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001211,
+    "name": "Crab Claws",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001219,
+    "name": "Watermelons",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001220,
+    "name": "Hit And Run",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001245,
+    "name": "Eating Good",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001247,
+    "name": "Please Remain Standing",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001272,
+    "name": "Hot Tubs",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001273,
+    "name": "Jedna",
+    "mode": "heist",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001276,
+    "name": "Jungle Top",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001277,
+    "name": "Leaping Dogs",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001287,
+    "name": "Supercut",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001288,
+    "name": "Tasty Berry",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001316,
+    "name": "Goldarm Gulch",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001317,
+    "name": "Belles Rock",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001318,
+    "name": "Out In The Open",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001333,
+    "name": "Stroke Of Luck",
+    "mode": "knockout",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  },
+  {
+    "id": 15001336,
+    "name": "Alchemy",
+    "mode": "bounty",
+    "activeInRanked": true,
+    "traits": {
+      "openness": 3,
+      "bushDensity": 3,
+      "wallDensity": 3,
+      "waterPresence": 2
+    }
+  }
+]

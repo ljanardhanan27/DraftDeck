@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+pipeline/raw_matches/
+coverage/
+.DS_Store

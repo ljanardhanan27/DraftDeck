@@ -1,0 +1,1872 @@
+[
+  {
+    "id": 16000000,
+    "name": "Shelly",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000001,
+    "name": "Colt",
+    "archetypes": [
+      "DAMAGE_DEALER",
+      "WALLBREAKER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "BURST",
+      "POKE"
+    ],
+    "skillFloor": 5,
+    "hasWallbreak": true,
+    "hasAntiAggro": false,
+    "hasBushScout": false,
+    "blindPickSafety": 0.62
+  },
+  {
+    "id": 16000002,
+    "name": "Bull",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000003,
+    "name": "Brock",
+    "archetypes": [
+      "SNIPER",
+      "WALLBREAKER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "POKE",
+      "CONTROL"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": true,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.72
+  },
+  {
+    "id": 16000004,
+    "name": "Rico",
+    "archetypes": [
+      "DAMAGE_DEALER",
+      "CONTROLLER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "CONTROL",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": true,
+    "blindPickSafety": 0.74
+  },
+  {
+    "id": 16000005,
+    "name": "Spike",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000006,
+    "name": "Barley",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000007,
+    "name": "Jessie",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000008,
+    "name": "Nita",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000009,
+    "name": "Dynamike",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000010,
+    "name": "El Primo",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000011,
+    "name": "Mortis",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "AGGRO",
+      "BURST"
+    ],
+    "skillFloor": 4,
+    "hasWallbreak": false,
+    "hasAntiAggro": false,
+    "hasBushScout": false,
+    "blindPickSafety": 0.28
+  },
+  {
+    "id": 16000012,
+    "name": "Crow",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000013,
+    "name": "Poco",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000014,
+    "name": "Bo",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000015,
+    "name": "Piper",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": true,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.72
+  },
+  {
+    "id": 16000016,
+    "name": "Pam",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000017,
+    "name": "Tara",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000018,
+    "name": "Darryl",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000019,
+    "name": "Penny",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000020,
+    "name": "Frank",
+    "archetypes": [
+      "TANK",
+      "WALLBREAKER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "AGGRO",
+      "CONTROL"
+    ],
+    "skillFloor": 1,
+    "hasWallbreak": true,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.32
+  },
+  {
+    "id": 16000021,
+    "name": "Gene",
+    "archetypes": [
+      "CONTROLLER",
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "CONTROL",
+      "POKE"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": true,
+    "blindPickSafety": 0.86
+  },
+  {
+    "id": 16000022,
+    "name": "Tick",
+    "archetypes": [
+      "THROWER",
+      "CONTROLLER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "CONTROL",
+      "POKE"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": true,
+    "blindPickSafety": 0.34
+  },
+  {
+    "id": 16000023,
+    "name": "Leon",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000024,
+    "name": "Rosa",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000025,
+    "name": "Carl",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000026,
+    "name": "Bibi",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000027,
+    "name": "8-Bit",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000028,
+    "name": "Sandy",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "CONTROL",
+      "AGGRO"
+    ],
+    "skillFloor": 1,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": true,
+    "blindPickSafety": 0.76
+  },
+  {
+    "id": 16000029,
+    "name": "Bea",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000030,
+    "name": "Emz",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000031,
+    "name": "Mr. P",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000032,
+    "name": "Max",
+    "archetypes": [
+      "SUPPORT",
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "FLEX",
+    "playstyles": [
+      "AGGRO",
+      "SUPPORT"
+    ],
+    "skillFloor": 4,
+    "hasWallbreak": false,
+    "hasAntiAggro": false,
+    "hasBushScout": false,
+    "blindPickSafety": 0.84
+  },
+  {
+    "id": 16000034,
+    "name": "Jacky",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000035,
+    "name": "Gale",
+    "archetypes": [
+      "TANK_COUNTER",
+      "CONTROLLER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "CONTROL"
+    ],
+    "skillFloor": 1,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": true,
+    "blindPickSafety": 0.8
+  },
+  {
+    "id": 16000036,
+    "name": "Nani",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000037,
+    "name": "Sprout",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000038,
+    "name": "Surge",
+    "archetypes": [
+      "TANK_COUNTER",
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "BURST",
+      "AGGRO"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.66
+  },
+  {
+    "id": 16000039,
+    "name": "Colette",
+    "archetypes": [
+      "TANK_COUNTER",
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "CONTROL",
+      "BURST"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.68
+  },
+  {
+    "id": 16000040,
+    "name": "Amber",
+    "archetypes": [
+      "CONTROLLER",
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "CONTROL",
+      "POKE"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": false,
+    "hasAntiAggro": false,
+    "hasBushScout": true,
+    "blindPickSafety": 0.77
+  },
+  {
+    "id": 16000041,
+    "name": "Lou",
+    "archetypes": [
+      "CONTROLLER",
+      "TANK_COUNTER"
+    ],
+    "preferredLane": "FLEX",
+    "playstyles": [
+      "CONTROL"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.7
+  },
+  {
+    "id": 16000042,
+    "name": "Byron",
+    "archetypes": [
+      "SUPPORT",
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "SUPPORT",
+      "POKE"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": false,
+    "hasBushScout": false,
+    "blindPickSafety": 0.78
+  },
+  {
+    "id": 16000043,
+    "name": "Edgar",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "AGGRO",
+      "BURST"
+    ],
+    "skillFloor": 1,
+    "hasWallbreak": false,
+    "hasAntiAggro": false,
+    "hasBushScout": false,
+    "blindPickSafety": 0.22
+  },
+  {
+    "id": 16000044,
+    "name": "Ruffs",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000045,
+    "name": "Stu",
+    "archetypes": [
+      "ASSASSIN",
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "AGGRO",
+      "POKE"
+    ],
+    "skillFloor": 4,
+    "hasWallbreak": true,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.83
+  },
+  {
+    "id": 16000046,
+    "name": "Belle",
+    "archetypes": [
+      "SNIPER",
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "CONTROL"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": false,
+    "hasAntiAggro": false,
+    "hasBushScout": false,
+    "blindPickSafety": 0.88
+  },
+  {
+    "id": 16000047,
+    "name": "Squeak",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000048,
+    "name": "Grom",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000049,
+    "name": "Buzz",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000050,
+    "name": "Griff",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000051,
+    "name": "Ash",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000052,
+    "name": "Meg",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000053,
+    "name": "Lola",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000054,
+    "name": "Fang",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000056,
+    "name": "Eve",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000057,
+    "name": "Janet",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000058,
+    "name": "Bonnie",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000059,
+    "name": "Otis",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000060,
+    "name": "Sam",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000061,
+    "name": "Gus",
+    "archetypes": [
+      "SUPPORT",
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "SUPPORT",
+      "POKE"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.9
+  },
+  {
+    "id": 16000062,
+    "name": "Buster",
+    "archetypes": [
+      "TANK",
+      "SUPPORT"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "AGGRO",
+      "SUPPORT"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.65
+  },
+  {
+    "id": 16000063,
+    "name": "Chester",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000064,
+    "name": "Gray",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000065,
+    "name": "Mandy",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000066,
+    "name": "R-T",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000067,
+    "name": "Willow",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000068,
+    "name": "Maisie",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000069,
+    "name": "Hank",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000070,
+    "name": "Cordelius",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000071,
+    "name": "Doug",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000072,
+    "name": "Pearl",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000073,
+    "name": "Chuck",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000074,
+    "name": "Charlie",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000075,
+    "name": "Mico",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000076,
+    "name": "Kit",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000077,
+    "name": "Larry & Lawrie",
+    "archetypes": [
+      "THROWER",
+      "CONTROLLER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "CONTROL",
+      "POKE"
+    ],
+    "skillFloor": 2,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.55
+  },
+  {
+    "id": 16000078,
+    "name": "Melodie",
+    "archetypes": [
+      "ASSASSIN",
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "LANE",
+    "playstyles": [
+      "AGGRO",
+      "BURST"
+    ],
+    "skillFloor": 5,
+    "hasWallbreak": false,
+    "hasAntiAggro": false,
+    "hasBushScout": false,
+    "blindPickSafety": 0.6
+  },
+  {
+    "id": 16000079,
+    "name": "Angelo",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 4,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.85
+  },
+  {
+    "id": 16000080,
+    "name": "Draco",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000081,
+    "name": "Lily",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000082,
+    "name": "Berry",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000083,
+    "name": "Clancy",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000084,
+    "name": "Moe",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000085,
+    "name": "Kenji",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000086,
+    "name": "Shade",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000087,
+    "name": "Juju",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000088,
+    "name": "Buzz Lightyear",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000089,
+    "name": "Meeple",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000090,
+    "name": "Ollie",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000091,
+    "name": "Lumi",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000092,
+    "name": "Finx",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000093,
+    "name": "Jae-Yong",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000094,
+    "name": "Kaze",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000095,
+    "name": "Alli",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000096,
+    "name": "Trunk",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000097,
+    "name": "Mina",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000098,
+    "name": "Ziggy",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000099,
+    "name": "Pierce",
+    "archetypes": [
+      "SNIPER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000100,
+    "name": "Gigi",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000101,
+    "name": "Glowy",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000102,
+    "name": "Sirius",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000103,
+    "name": "Najia",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000104,
+    "name": "Damian",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000105,
+    "name": "Starr Nova",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000106,
+    "name": "Bolt",
+    "archetypes": [
+      "TANK"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000107,
+    "name": "Nori",
+    "archetypes": [
+      "ASSASSIN"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000108,
+    "name": "Wendy",
+    "archetypes": [
+      "SUPPORT"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000109,
+    "name": "Cosmo",
+    "archetypes": [
+      "CONTROLLER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  },
+  {
+    "id": 16000110,
+    "name": "Vince",
+    "archetypes": [
+      "DAMAGE_DEALER"
+    ],
+    "preferredLane": "MID",
+    "playstyles": [
+      "POKE",
+      "BURST"
+    ],
+    "skillFloor": 3,
+    "hasWallbreak": false,
+    "hasAntiAggro": true,
+    "hasBushScout": false,
+    "blindPickSafety": 0.5
+  }
+]

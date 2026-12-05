@@ -1,0 +1,9 @@
+{
+  "name": "DraftDeck \u2014 Ranked Drafting Assistant",
+  "short_name": "DraftDeck",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "description": "Fast, mobile-first Ranked drafting assistant with counter-picks and map meta."
+}
