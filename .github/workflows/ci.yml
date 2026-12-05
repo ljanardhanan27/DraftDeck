@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sanity-tests:
+    name: sanity-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        # The DraftDeck project lives in the `draftdeck/` subdirectory of this repo.
+        working-directory: draftdeck
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: draftdeck/package-lock.json
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: draftdeck/pipeline/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          if [ -f pipeline/requirements.txt ]; then
+            python -m pip install --upgrade pip
+            pip install -r pipeline/requirements.txt
+          else
+            echo "No pipeline/requirements.txt found; skipping."
+          fi
+
+      - name: Typecheck (web + worker)
+        run: npm run typecheck
+
+      - name: Unit / sanity tests (Vitest)
+        run: npm run test
+
+      - name: Python syntax + import sanity checks
+        run: |
+          python -m py_compile \
+            pipeline/sync_catalog.py \
+            pipeline/aggregator.py \
+            pipeline/crawler.py \
+            pipeline/train_model.py
+          echo "py_compile: OK"
+
+          python - <<'PY'
+          import importlib.util
+
+          spec = importlib.util.spec_from_file_location(
+              "sync_catalog", "pipeline/sync_catalog.py"
+          )
+          mod = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          print("sync_catalog imports: OK")
+          PY
+
+      - name: Validate catalog / snapshot JSON
+        run: |
+          python - <<'PY'
+          import json
+
+          paths = [
+              "apps/web/src/data/brawler_roles.json",
+              "apps/web/src/data/map_traits.json",
+              "apps/web/public/data/meta-snapshot.json",
+          ]
+          for path in paths:
+              with open(path, encoding="utf-8") as fh:
+                  json.load(fh)
+              print(f"{path}: valid JSON")
+          print("JSON validation: OK")
+          PY
