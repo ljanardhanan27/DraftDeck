@@ -93,6 +93,7 @@ export function recommendPicks(
   const unavailable = new Set([
     ...state.blueBans,
     ...state.redBans,
+    ...state.globalBans,
     ...state.bluePicks,
     ...state.redPicks,
   ]);
@@ -270,11 +271,11 @@ export function recommendBans(
   brawlers: Record<number, BrawlerStaticMeta>
 ): BanRecommendation[] {
   const stats = snapshot.mapMeta[String(state.mapId)]?.[state.rankTier] ?? [];
-  const alreadyBannedByBlue = new Set(state.blueBans);
+  const unavailable = new Set([...state.blueBans, ...state.globalBans]);
   const weHaveFirstPick = state.firstPickTeam === 'BLUE';
 
   const ranked = stats
-    .filter((s) => !alreadyBannedByBlue.has(s.brawlerId) && brawlers[s.brawlerId])
+    .filter((s) => !unavailable.has(s.brawlerId) && brawlers[s.brawlerId])
     .map((s) => {
       const dominance = Math.max(0, s.winRate - 0.5) * Math.sqrt(s.pickRate);
       return { stat: s, dominance };

@@ -118,6 +118,7 @@ export interface DraftState {
   redBans: number[]; // Max 3 (can duplicate blueBans in Ranked)
   bluePicks: number[]; // Max 3
   redPicks: number[]; // Max 3
+  globalBans: number[]; // Max 2, Esports Global only (match-wide bans)
 }
 
 export interface ReasonTag {
