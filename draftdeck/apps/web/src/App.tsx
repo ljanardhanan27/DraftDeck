@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  BarChart3,
   CalendarDays,
   Check,
   Copy,
@@ -20,6 +21,7 @@ import { BrawlerAvatar } from './components/BrawlerAvatar';
 import { DailyPuzzlePanel } from './components/DailyPuzzlePanel';
 import { FooterDisclaimer } from './components/FooterDisclaimer';
 import { MapPreviewDrawer, MapThumbnail } from './components/MapPreview';
+import { StatsReviewPanel } from './components/StatsReviewPanel';
 import { WinProbabilityBar } from './components/WinProbabilityBar';
 import {
   getCompVulnerabilities,
@@ -102,15 +104,20 @@ function powerBadgeClass(power: number): string {
   return 'bg-amber-400 text-slate-950';
 }
 
-type AppRoute = 'BOARD' | 'PUZZLE';
+type AppRoute = 'BOARD' | 'PUZZLE' | 'REVIEW';
 
 function readRouteFromLocation(): AppRoute {
   if (typeof window === 'undefined') return 'BOARD';
-  return /(^|\/)puzzle\/?$/.test(window.location.pathname) ? 'PUZZLE' : 'BOARD';
+
+  if (/(^|\/)puzzle\/?$/.test(window.location.pathname)) return 'PUZZLE';
+  if (/(^|\/)review\/?$/.test(window.location.pathname)) return 'REVIEW';
+  return 'BOARD';
 }
 
 function routePath(route: AppRoute): string {
-  return route === 'PUZZLE' ? '/puzzle' : '/';
+  if (route === 'PUZZLE') return '/puzzle';
+  if (route === 'REVIEW') return '/review';
+  return '/';
 }
 
 export default function App() {
@@ -161,7 +168,9 @@ export default function App() {
     document.title =
       route === 'PUZZLE'
         ? 'Daily Draft Puzzle — DraftDeck'
-        : 'DraftDeck — Zero-Cost Ranked Draft Board';
+        : route === 'REVIEW'
+          ? 'My Stats & Review — DraftDeck'
+          : 'DraftDeck — Zero-Cost Ranked Draft Board';
   }, [route]);
 
   // `/` focuses the quick-search box (ignored while typing in a field).
@@ -467,6 +476,18 @@ export default function App() {
                 >
                   <CalendarDays className="h-3.5 w-3.5" /> Daily Puzzle
                 </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('REVIEW')}
+                  aria-current={route === 'REVIEW' ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                    route === 'REVIEW'
+                      ? 'bg-emerald-500 text-slate-950'
+                      : 'text-slate-300 hover:bg-slate-800'
+                  }`}
+                >
+                  <BarChart3 className="h-3.5 w-3.5" /> My Stats &amp; Review
+                </button>
               </nav>
             </div>
 
@@ -570,7 +591,7 @@ export default function App() {
           </div>
 
           {/* Compact Player Tag Bar */}
-          {route === 'BOARD' && (
+          {route !== 'PUZZLE' && (
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
               <UserRound className="h-3.5 w-3.5" />
@@ -635,6 +656,7 @@ export default function App() {
               </div>
             )}
 
+            {route === 'BOARD' && (
             <div className="ml-auto flex flex-wrap items-center gap-2">
               <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
                 <input
@@ -660,6 +682,7 @@ export default function App() {
                 <option value={9}>P9</option>
               </select>
             </div>
+            )}
 
             {playerError && (
               <span className="w-full rounded-lg bg-red-500/10 px-2.5 py-1 text-[11px] font-semibold text-red-300 sm:w-auto">
@@ -679,6 +702,18 @@ export default function App() {
             brawlerList={BRAWLER_LIST}
             maps={MAP_RECORD}
             onBackToBoard={() => navigate('BOARD')}
+          />
+        ) : route === 'REVIEW' ? (
+          <StatsReviewPanel
+            profile={player}
+            snapshot={snapshot}
+            weights={modelWeights}
+            brawlers={BRAWLER_MAP}
+            maps={MAP_RECORD}
+            playerLoading={playerLoading}
+            playerError={playerError}
+            onGoToBoard={() => navigate('BOARD')}
+            onLoadDemo={loadDemo}
           />
         ) : (
           <>
