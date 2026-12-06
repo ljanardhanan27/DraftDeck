@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
+  Copy,
   RotateCcw,
   Search,
   ShieldAlert,
@@ -12,10 +14,13 @@ import brawlerRolesData from './data/brawler_roles.json';
 import mapTraitsData from './data/map_traits.json';
 import { BrawlerAvatar } from './components/BrawlerAvatar';
 import { FooterDisclaimer } from './components/FooterDisclaimer';
+import { MapPreviewDrawer, MapThumbnail } from './components/MapPreview';
 import { getCurrentPickContext, recommendBans, recommendPicks } from './engine/scorer';
+import { parseDraftState, serializeDraftState } from './engine/urlState';
 import { usePlayerProfile } from './hooks/usePlayerProfile';
 import type {
   BrawlerStaticMeta,
+  DraftFormat,
   DraftState,
   MapStaticMeta,
   MetaSnapshot,
@@ -35,7 +40,43 @@ const MAP_RECORD: Record<number, MapStaticMeta> = Object.fromEntries(
 
 const PLAYSTYLES: PlaystyleTag[] = ['AGGRO', 'CONTROL', 'POKE', 'BURST', 'SUPPORT'];
 
-type ActionMode = 'PICK' | 'BLUE_BAN' | 'RED_BAN';
+type ActionMode = 'PICK' | 'BLUE_BAN' | 'RED_BAN' | 'GLOBAL_BAN';
+
+const ARCHETYPE_FILTERS = [
+  'ALL',
+  'SNIPER',
+  'TANK',
+  'ASSASSIN',
+  'THROWER',
+  'CONTROLLER',
+  'SUPPORT',
+  'TANK_COUNTER',
+] as const;
+
+type ArchetypeFilter = (typeof ARCHETYPE_FILTERS)[number];
+
+const INITIAL_DRAFT: DraftState = {
+  mapId: MAP_LIST[0]!.id,
+  format: 'RANKED_1221',
+  firstPickTeam: 'BLUE',
+  rankTier: 'HIGH',
+  preferredPlaystyles: [],
+  minPowerLevel: 11,
+  hideUnderleveled: false,
+  blueBans: [],
+  redBans: [],
+  bluePicks: [],
+  redPicks: [],
+  globalBans: [],
+};
+
+/** Reads a shared draft from the URL, falling back to safe defaults. */
+function readDraftFromUrl(): DraftState {
+  if (typeof window === 'undefined') return INITIAL_DRAFT;
+
+  const parsed = parseDraftState(window.location.search, INITIAL_DRAFT);
+  return MAP_RECORD[parsed.mapId] ? parsed : { ...parsed, mapId: INITIAL_DRAFT.mapId };
+}
 
 function powerBadgeClass(power: number): string {
   if (power >= 11) return 'bg-emerald-400 text-slate-950';
@@ -47,19 +88,12 @@ export default function App() {
   const [snapshot, setSnapshot] = useState<MetaSnapshot | null>(null);
   const [query, setQuery] = useState('');
   const [actionMode, setActionMode] = useState<ActionMode>('PICK');
-  const [draft, setDraft] = useState<DraftState>({
-    mapId: MAP_LIST[0]!.id,
-    format: 'RANKED_1221',
-    firstPickTeam: 'BLUE',
-    rankTier: 'HIGH',
-    preferredPlaystyles: [],
-    minPowerLevel: 11,
-    hideUnderleveled: false,
-    blueBans: [],
-    redBans: [],
-    bluePicks: [],
-    redPicks: [],
-  });
+  const [draft, setDraft] = useState<DraftState>(readDraftFromUrl);
+  const [archetypeFilter, setArchetypeFilter] = useState<ArchetypeFilter>('ALL');
+  const [mapDrawerOpen, setMapDrawerOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const copyTimer = useRef<number | null>(null);
 
   const {
     profile: player,
@@ -70,6 +104,41 @@ export default function App() {
     clear: clearPlayer,
   } = usePlayerProfile();
   const [tagInput, setTagInput] = useState('');
+
+  // Keep the address bar in sync so the current draft is always shareable.
+  useEffect(() => {
+    const search = serializeDraftState(draft);
+    const next = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
+    window.history.replaceState(null, '', next);
+  }, [draft]);
+
+  // `/` focuses the quick-search box (ignored while typing in a field).
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+
+      const target = event.target;
+      if (target instanceof HTMLElement) {
+        const tag = target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
+          return;
+        }
+      }
+
+      event.preventDefault();
+      searchRef.current?.focus();
+    }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    },
+    []
+  );
 
   useEffect(() => {
     fetch('/data/meta-snapshot.json')
@@ -91,33 +160,123 @@ export default function App() {
   }, [draft, snapshot]);
 
   const unavailableForPick = useMemo(
-    () => new Set([...draft.blueBans, ...draft.redBans, ...draft.bluePicks, ...draft.redPicks]),
+    () =>
+      new Set([
+        ...draft.blueBans,
+        ...draft.redBans,
+        ...draft.globalBans,
+        ...draft.bluePicks,
+        ...draft.redPicks,
+      ]),
     [draft]
   );
 
   const filteredBrawlers = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BRAWLER_LIST.filter((b) => !q || b.name.toLowerCase().includes(q));
-  }, [query]);
+    return BRAWLER_LIST.filter((brawler) => {
+      if (q && !brawler.name.toLowerCase().includes(q)) return false;
+      if (archetypeFilter !== 'ALL' && !brawler.archetypes.includes(archetypeFilter)) {
+        return false;
+      }
+      return true;
+    });
+  }, [query, archetypeFilter]);
+
+  function isSelectableNow(brawlerId: number): boolean {
+    if (actionMode === 'GLOBAL_BAN') {
+      if (draft.format !== 'ESPORTS_GLOBAL') return false;
+      const blocked =
+        draft.globalBans.includes(brawlerId) ||
+        draft.blueBans.includes(brawlerId) ||
+        draft.redBans.includes(brawlerId) ||
+        draft.bluePicks.includes(brawlerId) ||
+        draft.redPicks.includes(brawlerId);
+      return !blocked && draft.globalBans.length < 2;
+    }
+
+    if (actionMode === 'BLUE_BAN') {
+      return (
+        !draft.blueBans.includes(brawlerId) &&
+        !draft.globalBans.includes(brawlerId) &&
+        draft.blueBans.length < 3
+      );
+    }
+
+    if (actionMode === 'RED_BAN') {
+      return (
+        !draft.redBans.includes(brawlerId) &&
+        !draft.globalBans.includes(brawlerId) &&
+        draft.redBans.length < 3
+      );
+    }
+
+    return !unavailableForPick.has(brawlerId) && Boolean(pickCtx.activeTeam);
+  }
 
   function handleSelectBrawler(brawlerId: number) {
+    if (!isSelectableNow(brawlerId)) return;
+
+    if (actionMode === 'GLOBAL_BAN') {
+      setDraft((d) => ({ ...d, globalBans: [...d.globalBans, brawlerId] }));
+      return;
+    }
+
     if (actionMode === 'BLUE_BAN') {
-      if (draft.blueBans.includes(brawlerId) || draft.blueBans.length >= 3) return;
       setDraft((d) => ({ ...d, blueBans: [...d.blueBans, brawlerId] }));
       return;
     }
+
     if (actionMode === 'RED_BAN') {
-      if (draft.redBans.includes(brawlerId) || draft.redBans.length >= 3) return;
       setDraft((d) => ({ ...d, redBans: [...d.redBans, brawlerId] }));
       return;
     }
-    if (unavailableForPick.has(brawlerId) || !pickCtx.activeTeam) return;
+
     setDraft((d) =>
       pickCtx.activeTeam === 'BLUE'
         ? { ...d, bluePicks: [...d.bluePicks, brawlerId] }
         : { ...d, redPicks: [...d.redPicks, brawlerId] }
     );
     setQuery('');
+  }
+
+  /** Locks the first matching brawler that is legal for the current mode. */
+  function selectFirstMatch() {
+    const match = filteredBrawlers.find((brawler) => isSelectableNow(brawler.id));
+    if (!match) return;
+
+    handleSelectBrawler(match.id);
+    setQuery('');
+  }
+
+  function removePick(team: TeamSide, index: number) {
+    setDraft((d) =>
+      team === 'BLUE'
+        ? { ...d, bluePicks: d.bluePicks.filter((_, i) => i !== index) }
+        : { ...d, redPicks: d.redPicks.filter((_, i) => i !== index) }
+    );
+    setActionMode('PICK');
+  }
+
+  function removeBan(team: TeamSide | 'GLOBAL', brawlerId: number) {
+    setDraft((d) => {
+      if (team === 'GLOBAL') {
+        return { ...d, globalBans: d.globalBans.filter((id) => id !== brawlerId) };
+      }
+      return team === 'BLUE'
+        ? { ...d, blueBans: d.blueBans.filter((id) => id !== brawlerId) }
+        : { ...d, redBans: d.redBans.filter((id) => id !== brawlerId) };
+    });
+  }
+
+  function changeFormat(format: DraftFormat) {
+    setDraft((d) => ({
+      ...d,
+      format,
+      globalBans: format === 'ESPORTS_GLOBAL' ? d.globalBans : [],
+    }));
+    if (format !== 'ESPORTS_GLOBAL' && actionMode === 'GLOBAL_BAN') {
+      setActionMode('PICK');
+    }
   }
 
   function resetDraft() {
@@ -127,8 +286,25 @@ export default function App() {
       redBans: [],
       bluePicks: [],
       redPicks: [],
+      globalBans: [],
     }));
     setActionMode('PICK');
+  }
+
+  async function copyDraftLink() {
+    const search = serializeDraftState(draft);
+    const link = `${window.location.origin}${window.location.pathname}${search ? `?${search}` : ''}`;
+
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      window.prompt('Copy this draft link:', link);
+      return;
+    }
+
+    setCopied(true);
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
   }
 
   function togglePlaystyle(style: PlaystyleTag) {
@@ -188,6 +364,16 @@ export default function App() {
               <option value="LOW">Bronze – Gold</option>
             </select>
 
+            <select
+              aria-label="Draft Format"
+              value={draft.format}
+              onChange={(e) => changeFormat(e.target.value as DraftFormat)}
+              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm font-semibold text-slate-200"
+            >
+              <option value="RANKED_1221">Ranked 1-2-2-1</option>
+              <option value="ESPORTS_GLOBAL">Esports Global</option>
+            </select>
+
             <button
               onClick={() =>
                 setDraft((d) => ({
@@ -209,6 +395,25 @@ export default function App() {
               className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Reset
+            </button>
+
+            <button
+              onClick={() => void copyDraftLink()}
+              className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+                copied
+                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                  : 'border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700'
+              }`}
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5" /> Copied!
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" /> Copy Draft Link
+                </>
+              )}
             </button>
             </div>
           </div>
@@ -337,16 +542,26 @@ export default function App() {
               {[0, 1, 2].map((i) => {
                 const id = draft.bluePicks[i];
                 const b = id ? BRAWLER_MAP[id] : undefined;
-                return (
+                return b ? (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => removePick('BLUE', i)}
+                    title={`Click to remove ${b.name}`}
+                    aria-label={`Remove ${b.name} from your team`}
+                    className="group relative flex h-16 flex-1 items-center justify-center rounded-xl border border-blue-500/40 bg-slate-900/70 transition hover:border-red-400/70 hover:bg-red-500/10"
+                  >
+                    <BrawlerAvatar brawlerId={b.id} name={b.name} size="md" />
+                    <span className="absolute -right-1 -top-1 hidden rounded-full bg-red-500 p-0.5 group-hover:block">
+                      <X className="h-3 w-3 text-white" />
+                    </span>
+                  </button>
+                ) : (
                   <div
                     key={i}
                     className="flex h-16 flex-1 items-center justify-center rounded-xl border border-blue-500/30 bg-slate-900/70"
                   >
-                    {b ? (
-                      <BrawlerAvatar brawlerId={b.id} name={b.name} size="md" />
-                    ) : (
-                      <span className="text-xs font-bold text-slate-500">Pick {i + 1}</span>
-                    )}
+                    <span className="text-xs font-bold text-slate-500">Pick {i + 1}</span>
                   </div>
                 );
               })}
@@ -355,23 +570,24 @@ export default function App() {
               <span className="font-semibold">Bans:</span>
               {draft.blueBans.length === 0 && <span className="italic text-slate-500">None</span>}
               {draft.blueBans.map((id) => (
-                <span
+                <button
                   key={id}
-                  className="rounded bg-slate-800 px-2 py-0.5 font-semibold text-red-300 line-through"
+                  type="button"
+                  onClick={() => removeBan('BLUE', id)}
+                  title={`Click to remove ${BRAWLER_MAP[id]?.name ?? 'ban'}`}
+                  className="rounded bg-slate-800 px-2 py-0.5 font-semibold text-red-300 line-through transition hover:bg-red-500/20 hover:text-red-200"
                 >
                   {BRAWLER_MAP[id]?.name}
-                </span>
+                </button>
               ))}
             </div>
           </div>
 
           {/* Center Status & Map Traits */}
           <div className="flex flex-col items-center justify-between rounded-2xl border border-slate-700 bg-[#131C31] p-4 text-center">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                {currentMap.mode}
-              </p>
-              <h2 className="text-xl font-black text-white">{currentMap.name}</h2>
+            <div className="w-full">
+              <MapThumbnail map={currentMap} onExpand={() => setMapDrawerOpen(true)} />
+              <h2 className="mt-2 text-xl font-black text-white">{currentMap.name}</h2>
               <div className="mt-2 flex flex-wrap justify-center gap-1.5 text-[11px] font-semibold">
                 <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-slate-300">
                   Openness {currentMap.traits.openness}/5
@@ -386,7 +602,11 @@ export default function App() {
             </div>
 
             <div className="mt-4 w-full rounded-xl bg-slate-900/90 px-3 py-2.5">
-              {actionMode !== 'PICK' ? (
+              {actionMode === 'GLOBAL_BAN' ? (
+                <p className="text-xs font-extrabold uppercase text-purple-300">
+                  Global Ban Mode: Click brawlers below to remove them match-wide
+                </p>
+              ) : actionMode !== 'PICK' ? (
                 <p className="text-xs font-extrabold uppercase text-amber-400">
                   Ban Mode: Click brawlers below to ban for{' '}
                   {actionMode === 'BLUE_BAN' ? 'Your Team' : 'Enemy'}
@@ -429,16 +649,26 @@ export default function App() {
               {[0, 1, 2].map((i) => {
                 const id = draft.redPicks[i];
                 const b = id ? BRAWLER_MAP[id] : undefined;
-                return (
+                return b ? (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => removePick('RED', i)}
+                    title={`Click to remove ${b.name}`}
+                    aria-label={`Remove ${b.name} from the enemy team`}
+                    className="group relative flex h-16 flex-1 items-center justify-center rounded-xl border border-red-500/40 bg-slate-900/70 transition hover:border-red-400/70 hover:bg-red-500/10"
+                  >
+                    <BrawlerAvatar brawlerId={b.id} name={b.name} size="md" />
+                    <span className="absolute -right-1 -top-1 hidden rounded-full bg-red-500 p-0.5 group-hover:block">
+                      <X className="h-3 w-3 text-white" />
+                    </span>
+                  </button>
+                ) : (
                   <div
                     key={i}
                     className="flex h-16 flex-1 items-center justify-center rounded-xl border border-red-500/30 bg-slate-900/70"
                   >
-                    {b ? (
-                      <BrawlerAvatar brawlerId={b.id} name={b.name} size="md" />
-                    ) : (
-                      <span className="text-xs font-bold text-slate-500">Pick {i + 1}</span>
-                    )}
+                    <span className="text-xs font-bold text-slate-500">Pick {i + 1}</span>
                   </div>
                 );
               })}
@@ -447,16 +677,76 @@ export default function App() {
               <span className="font-semibold">Bans:</span>
               {draft.redBans.length === 0 && <span className="italic text-slate-500">None</span>}
               {draft.redBans.map((id) => (
-                <span
+                <button
                   key={id}
-                  className="rounded bg-slate-800 px-2 py-0.5 font-semibold text-red-300 line-through"
+                  type="button"
+                  onClick={() => removeBan('RED', id)}
+                  title={`Click to remove ${BRAWLER_MAP[id]?.name ?? 'ban'}`}
+                  className="rounded bg-slate-800 px-2 py-0.5 font-semibold text-red-300 line-through transition hover:bg-red-500/20 hover:text-red-200"
                 >
                   {BRAWLER_MAP[id]?.name}
-                </span>
+                </button>
               ))}
             </div>
           </div>
         </section>
+
+        {/* Esports Global Match Bans */}
+        {draft.format === 'ESPORTS_GLOBAL' && (
+          <section className="rounded-2xl border border-purple-500/30 bg-[#131C31] p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-black uppercase tracking-wider text-purple-300">
+                  Global Match Bans
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  2 match-wide bans on top of both teams&apos; set bans. They cannot be picked
+                  by either side.
+                </p>
+              </div>
+              <button
+                onClick={() =>
+                  setActionMode(actionMode === 'GLOBAL_BAN' ? 'PICK' : 'GLOBAL_BAN')
+                }
+                className={`rounded-md px-2.5 py-1 text-[11px] font-bold ${
+                  actionMode === 'GLOBAL_BAN'
+                    ? 'bg-purple-400 text-slate-950'
+                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                }`}
+              >
+                {actionMode === 'GLOBAL_BAN' ? 'Done Banning' : '+ Add Global Ban'}
+              </button>
+            </div>
+
+            <div className="flex gap-2">
+              {[0, 1].map((i) => {
+                const id = draft.globalBans[i];
+                const b = id ? BRAWLER_MAP[id] : undefined;
+                return b ? (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => removeBan('GLOBAL', b.id)}
+                    title={`Click to remove ${b.name}`}
+                    aria-label={`Remove global ban ${b.name}`}
+                    className="group flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-purple-500/40 bg-purple-500/10 px-2 transition hover:border-red-400/70 hover:bg-red-500/10"
+                  >
+                    <BrawlerAvatar brawlerId={b.id} name={b.name} size="sm" />
+                    <span className="truncate text-xs font-bold text-purple-200">{b.name}</span>
+                    <X className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-red-300" />
+                  </button>
+                ) : (
+                  <div
+                    key={i}
+                    className="flex h-12 flex-1 items-center justify-center rounded-xl border border-dashed border-purple-500/30 bg-slate-900/50 text-xs font-bold text-slate-500"
+                  >
+                    Global Ban {i + 1}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Playstyle Selector */}
         <section className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-[#131C31] px-4 py-2.5">
@@ -594,15 +884,47 @@ export default function App() {
 
         {/* Fast Brawler Picker Grid */}
         <section className="rounded-2xl border border-slate-800 bg-[#131C31] p-4">
-          <div className="mb-3 flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2">
-            <Search className="h-4 w-4 text-slate-400" />
+          <div className="mb-2 flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 focus-within:border-blue-500">
+            <Search className="h-4 w-4 shrink-0 text-slate-400" />
             <input
+              ref={searchRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  selectFirstMatch();
+                }
+              }}
+              aria-label="Search brawlers"
               placeholder="Quick search brawler (e.g. Piper, Gus, Frank)..."
               className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
             />
+            <span className="hidden shrink-0 items-center gap-1 text-[10px] font-bold text-slate-500 sm:flex">
+              <kbd className="rounded border border-slate-600 bg-slate-800 px-1.5 py-0.5">/</kbd>
+              <span>focus</span>
+              <kbd className="rounded border border-slate-600 bg-slate-800 px-1.5 py-0.5">
+                Enter
+              </kbd>
+              <span>lock</span>
+            </span>
+          </div>
+
+          <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            {ARCHETYPE_FILTERS.map((archetype) => (
+              <button
+                key={archetype}
+                onClick={() => setArchetypeFilter(archetype)}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide transition ${
+                  archetypeFilter === archetype
+                    ? 'bg-blue-600 text-white shadow'
+                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                }`}
+              >
+                {archetype.replace('_', ' ')}
+              </button>
+            ))}
           </div>
 
           <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 md:grid-cols-8">
@@ -639,6 +961,11 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      <MapPreviewDrawer
+        map={mapDrawerOpen ? currentMap : null}
+        onClose={() => setMapDrawerOpen(false)}
+      />
 
       <FooterDisclaimer />
     </div>

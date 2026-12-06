@@ -30,6 +30,7 @@ function makeState(overrides: Partial<DraftState> = {}): DraftState {
     redBans: [],
     bluePicks: [],
     redPicks: [],
+    globalBans: [],
     ...overrides,
   };
 }
