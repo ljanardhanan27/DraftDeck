@@ -2,6 +2,7 @@ import type {
   BanRecommendation,
   BrawlerArchetype,
   BrawlerStaticMeta,
+  CompVulnerabilityAlert,
   DraftState,
   MapStaticMeta,
   MetaSnapshot,
@@ -298,4 +299,44 @@ export function recommendBans(
       };
     })
     .sort((a, b) => b.priority - a.priority);
+}
+
+/**
+ * Surfaces composition holes once Blue has committed at least two picks.
+ *
+ * Pure and deterministic; it only inspects static brawler flags and map traits and does
+ * not alter any recommendation scores.
+ */
+export function getCompVulnerabilities(
+  state: DraftState,
+  brawlers: Record<number, BrawlerStaticMeta>,
+  maps: Record<number, MapStaticMeta>
+): CompVulnerabilityAlert[] {
+  if (state.bluePicks.length < 2) return [];
+
+  const blue = state.bluePicks
+    .map((brawlerId) => brawlers[brawlerId])
+    .filter((brawler): brawler is BrawlerStaticMeta => Boolean(brawler));
+
+  const alerts: CompVulnerabilityAlert[] = [];
+
+  if (!blue.some((brawler) => brawler.hasAntiAggro)) {
+    alerts.push({
+      id: 'NO_ANTI_AGGRO',
+      severity: 'WARNING',
+      message: 'Warning: Vulnerable to 6th-pick Assassin — prioritize knockback/stun',
+    });
+  }
+
+  const map = maps[state.mapId];
+  const isHighWallMap = (map?.traits.wallDensity ?? 0) >= 3;
+  if (isHighWallMap && !blue.some((brawler) => brawler.hasWallbreak)) {
+    alerts.push({
+      id: 'NO_WALLBREAK',
+      severity: 'WARNING',
+      message: 'Warning: Vulnerable to wall-heavy comps — prioritize wallbreak',
+    });
+  }
+
+  return alerts;
 }

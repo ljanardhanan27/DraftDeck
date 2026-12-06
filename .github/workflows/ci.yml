@@ -87,6 +87,7 @@ jobs:
               "apps/web/src/data/brawler_roles.json",
               "apps/web/src/data/map_traits.json",
               "apps/web/public/data/meta-snapshot.json",
+              "apps/web/public/data/model-weights.json",
           ]
           for path in paths:
               with open(path, encoding="utf-8") as fh:
