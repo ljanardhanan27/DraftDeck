@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  CalendarDays,
   Check,
   Copy,
+  Download,
+  LayoutGrid,
   RotateCcw,
   Search,
   ShieldAlert,
@@ -14,6 +17,7 @@ import {
 import brawlerRolesData from './data/brawler_roles.json';
 import mapTraitsData from './data/map_traits.json';
 import { BrawlerAvatar } from './components/BrawlerAvatar';
+import { DailyPuzzlePanel } from './components/DailyPuzzlePanel';
 import { FooterDisclaimer } from './components/FooterDisclaimer';
 import { MapPreviewDrawer, MapThumbnail } from './components/MapPreview';
 import { WinProbabilityBar } from './components/WinProbabilityBar';
@@ -24,6 +28,7 @@ import {
   recommendPicks,
 } from './engine/scorer';
 import { parseDraftState, serializeDraftState } from './engine/urlState';
+import { downloadDraftCard } from './lib/exportDraftCard';
 import {
   computeWinProbability,
   isModelWeightsJSON,
@@ -97,6 +102,17 @@ function powerBadgeClass(power: number): string {
   return 'bg-amber-400 text-slate-950';
 }
 
+type AppRoute = 'BOARD' | 'PUZZLE';
+
+function readRouteFromLocation(): AppRoute {
+  if (typeof window === 'undefined') return 'BOARD';
+  return /(^|\/)puzzle\/?$/.test(window.location.pathname) ? 'PUZZLE' : 'BOARD';
+}
+
+function routePath(route: AppRoute): string {
+  return route === 'PUZZLE' ? '/puzzle' : '/';
+}
+
 export default function App() {
   const [snapshot, setSnapshot] = useState<MetaSnapshot | null>(null);
   const [query, setQuery] = useState('');
@@ -106,6 +122,9 @@ export default function App() {
   const [mapDrawerOpen, setMapDrawerOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [modelWeights, setModelWeights] = useState<ModelWeightsJSON | null>(null);
+  const [route, setRoute] = useState<AppRoute>(readRouteFromLocation);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const copyTimer = useRef<number | null>(null);
 
@@ -121,10 +140,29 @@ export default function App() {
 
   // Keep the address bar in sync so the current draft is always shareable.
   useEffect(() => {
+    if (route !== 'BOARD') return;
+
     const search = serializeDraftState(draft);
     const next = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', next);
-  }, [draft]);
+  }, [draft, route]);
+
+  // Sync the active view with browser back/forward navigation.
+  useEffect(() => {
+    function onPopState() {
+      setRoute(readRouteFromLocation());
+    }
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    document.title =
+      route === 'PUZZLE'
+        ? 'Daily Draft Puzzle — DraftDeck'
+        : 'DraftDeck — Zero-Cost Ranked Draft Board';
+  }, [route]);
 
   // `/` focuses the quick-search box (ignored while typing in a field).
   useEffect(() => {
@@ -339,6 +377,38 @@ export default function App() {
     copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
   }
 
+  function navigate(next: AppRoute) {
+    if (next === route) return;
+
+    window.history.pushState(null, '', routePath(next));
+    setRoute(next);
+    window.scrollTo({ top: 0 });
+  }
+
+  async function handleExportCard() {
+    if (exporting) return;
+
+    const map = MAP_RECORD[draft.mapId];
+    if (!map) return;
+
+    setExporting(true);
+    setExportError(null);
+
+    try {
+      await downloadDraftCard({
+        draft,
+        map,
+        brawlers: BRAWLER_MAP,
+        winProbability,
+      });
+    } catch (error) {
+      console.error('Failed to export draft card:', error);
+      setExportError('Could not render the image. Please try again.');
+    } finally {
+      setExporting(false);
+    }
+  }
+
   function togglePlaystyle(style: PlaystyleTag) {
     setDraft((d) => ({
       ...d,
@@ -356,18 +426,51 @@ export default function App() {
       <header className="sticky top-0 z-20 border-b border-slate-800 bg-[#0B1120]/95 backdrop-blur px-4 py-3">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-500 shadow-lg">
-              <Swords className="h-5 w-5 text-white" />
-            </div>
-            <div>
-              <h1 className="text-lg font-black tracking-tight text-white">DraftDeck</h1>
-              <p className="text-[11px] font-medium text-slate-400">
-                Zero-Cost Ranked Meta &amp; Counter Agent
-              </p>
-            </div>
-          </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-500 shadow-lg">
+                  <Swords className="h-5 w-5 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-lg font-black tracking-tight text-white">DraftDeck</h1>
+                  <p className="text-[11px] font-medium text-slate-400">
+                    Zero-Cost Ranked Meta &amp; Counter Agent
+                  </p>
+                </div>
+              </div>
 
+              <nav
+                aria-label="Primary"
+                className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => navigate('BOARD')}
+                  aria-current={route === 'BOARD' ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                    route === 'BOARD'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-300 hover:bg-slate-800'
+                  }`}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" /> Draft Board
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('PUZZLE')}
+                  aria-current={route === 'PUZZLE' ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                    route === 'PUZZLE'
+                      ? 'bg-amber-400 text-slate-950'
+                      : 'text-slate-300 hover:bg-slate-800'
+                  }`}
+                >
+                  <CalendarDays className="h-3.5 w-3.5" /> Daily Puzzle
+                </button>
+              </nav>
+            </div>
+
+          {route === 'BOARD' && (
           <div className="flex flex-wrap items-center gap-2">
             <select
               aria-label="Select Ranked Map"
@@ -447,10 +550,27 @@ export default function App() {
                 </>
               )}
             </button>
+
+            <button
+              onClick={() => void handleExportCard()}
+              disabled={exporting}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {exporting ? 'Rendering…' : 'Download Image'}
+            </button>
             </div>
+          )}
+
+          {route === 'BOARD' && exportError && (
+            <span className="mt-2 block w-full rounded-lg bg-red-500/10 px-2.5 py-1 text-[11px] font-semibold text-red-300">
+              {exportError}
+            </span>
+          )}
           </div>
 
           {/* Compact Player Tag Bar */}
+          {route === 'BOARD' && (
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
               <UserRound className="h-3.5 w-3.5" />
@@ -547,10 +667,21 @@ export default function App() {
               </span>
             )}
           </div>
+          )}
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-5">
+        {route === 'PUZZLE' ? (
+          <DailyPuzzlePanel
+            snapshot={snapshot}
+            brawlers={BRAWLER_MAP}
+            brawlerList={BRAWLER_LIST}
+            maps={MAP_RECORD}
+            onBackToBoard={() => navigate('BOARD')}
+          />
+        ) : (
+          <>
         {/* Draft Board */}
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {/* Blue Team */}
@@ -1011,12 +1142,16 @@ export default function App() {
             })}
           </div>
         </section>
+          </>
+        )}
       </main>
 
-      <MapPreviewDrawer
-        map={mapDrawerOpen ? currentMap : null}
-        onClose={() => setMapDrawerOpen(false)}
-      />
+      {route === 'BOARD' && (
+        <MapPreviewDrawer
+          map={mapDrawerOpen ? currentMap : null}
+          onClose={() => setMapDrawerOpen(false)}
+        />
+      )}
 
       <FooterDisclaimer />
     </div>
