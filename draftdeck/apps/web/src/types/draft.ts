@@ -149,3 +149,12 @@ export interface BanRecommendation {
   priority: number;
   reason: string;
 }
+
+export type CompVulnerabilityId = 'NO_ANTI_AGGRO' | 'NO_WALLBREAK';
+
+/** Draft-time composition warning surfaced in the recommendation header. */
+export interface CompVulnerabilityAlert {
+  id: CompVulnerabilityId;
+  severity: 'WARNING';
+  message: string;
+}

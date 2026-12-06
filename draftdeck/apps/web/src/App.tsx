@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   Check,
   Copy,
   RotateCcw,
@@ -15,8 +16,19 @@ import mapTraitsData from './data/map_traits.json';
 import { BrawlerAvatar } from './components/BrawlerAvatar';
 import { FooterDisclaimer } from './components/FooterDisclaimer';
 import { MapPreviewDrawer, MapThumbnail } from './components/MapPreview';
-import { getCurrentPickContext, recommendBans, recommendPicks } from './engine/scorer';
+import { WinProbabilityBar } from './components/WinProbabilityBar';
+import {
+  getCompVulnerabilities,
+  getCurrentPickContext,
+  recommendBans,
+  recommendPicks,
+} from './engine/scorer';
 import { parseDraftState, serializeDraftState } from './engine/urlState';
+import {
+  computeWinProbability,
+  isModelWeightsJSON,
+  type WinProbabilityResult,
+} from './engine/winProbability';
 import { usePlayerProfile } from './hooks/usePlayerProfile';
 import type {
   BrawlerStaticMeta,
@@ -24,6 +36,7 @@ import type {
   DraftState,
   MapStaticMeta,
   MetaSnapshot,
+  ModelWeightsJSON,
   PlaystyleTag,
   RankTier,
   TeamSide,
@@ -92,6 +105,7 @@ export default function App() {
   const [archetypeFilter, setArchetypeFilter] = useState<ArchetypeFilter>('ALL');
   const [mapDrawerOpen, setMapDrawerOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [modelWeights, setModelWeights] = useState<ModelWeightsJSON | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const copyTimer = useRef<number | null>(null);
 
@@ -147,7 +161,25 @@ export default function App() {
       .catch((err) => console.error('Failed to load meta snapshot:', err));
   }, []);
 
+  // Optional Stage 2 artifact. A missing/invalid file silently falls back to heuristics.
+  useEffect(() => {
+    fetch('/data/model-weights.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: unknown) => setModelWeights(isModelWeightsJSON(data) ? data : null))
+      .catch(() => setModelWeights(null));
+  }, []);
+
   const pickCtx = useMemo(() => getCurrentPickContext(draft), [draft]);
+
+  const winProbability = useMemo<WinProbabilityResult>(() => {
+    if (!snapshot) return { blue: 50, red: 50, source: 'HEURISTIC' };
+    return computeWinProbability(draft, snapshot, modelWeights);
+  }, [draft, snapshot, modelWeights]);
+
+  const vulnerabilities = useMemo(
+    () => getCompVulnerabilities(draft, BRAWLER_MAP, MAP_RECORD),
+    [draft]
+  );
 
   const recommendations = useMemo(() => {
     if (!snapshot) return [];
@@ -601,6 +633,10 @@ export default function App() {
               </div>
             </div>
 
+            <div className="mt-3 w-full px-1">
+              <WinProbabilityBar result={winProbability} />
+            </div>
+
             <div className="mt-4 w-full rounded-xl bg-slate-900/90 px-3 py-2.5">
               {actionMode === 'GLOBAL_BAN' ? (
                 <p className="text-xs font-extrabold uppercase text-purple-300">
@@ -791,6 +827,21 @@ export default function App() {
               </span>
             )}
           </div>
+
+          {vulnerabilities.length > 0 && (
+            <div className="mb-3 flex flex-col gap-1.5">
+              {vulnerabilities.map((alert) => (
+                <div
+                  key={alert.id}
+                  role="status"
+                  className="flex items-start gap-2 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-[11px] font-semibold text-amber-200"
+                >
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+                  <span>{alert.message}</span>
+                </div>
+              ))}
+            </div>
+          )}
 
           {actionMode !== 'PICK' ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
