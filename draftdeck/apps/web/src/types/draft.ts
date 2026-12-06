@@ -105,6 +105,40 @@ export interface PlayerProfile {
   >;
 }
 
+/** One player entry in a normalized Ranked battlelog match. */
+export interface NormalizedBattlePlayer {
+  tag: string;
+  name: string;
+  brawlerId: number;
+  power: number;
+  trophies: number;
+}
+
+/**
+ * Ranked 3v3 match normalized by the Cloudflare Worker.
+ * BLUE is always the queried player's team.
+ */
+export interface NormalizedBattle {
+  matchKey: string;
+  battleTime: string | null;
+  mapId: number;
+  mode: string;
+  rankTier: RankTier;
+  result: 'victory' | 'defeat' | 'draw';
+  playerBrawlerId: number;
+  bluePicks: number[];
+  redPicks: number[];
+  bluePlayers: NormalizedBattlePlayer[];
+  redPlayers: NormalizedBattlePlayer[];
+}
+
+/** Response returned by GET /api/player/:tag/battles. */
+export interface BattleLogResponse {
+  tag: string;
+  fetchedAt: string;
+  battles: NormalizedBattle[];
+}
+
 /** Live UI Draft State */
 export interface DraftState {
   mapId: number;
