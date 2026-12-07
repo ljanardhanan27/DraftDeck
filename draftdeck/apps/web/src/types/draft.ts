@@ -36,6 +36,10 @@ export interface BrawlerStaticMeta {
   hasAntiAggro: boolean; // Knockback, stun, jump escape, or high burst vs assassins
   hasBushScout: boolean; // Vision gear synergy, wide poke, or reveal mechanics
   blindPickSafety: number; // 0.0 (easily countered) to 1.0 (safe 1st pick)
+  buffieTier?: 'S' | 'A' | 'B' | 'NONE';
+  safeDps?: 1 | 2 | 3 | 4 | 5;
+  mobility?: 'SLOW' | 'NORMAL' | 'FAST';
+  gimmickTags?: string[];
 }
 
 /** Static map traits for the active Ranked map rotation */
@@ -159,6 +163,17 @@ export interface ReasonTag {
   label: string;
   impact: 'POSITIVE' | 'NEGATIVE' | 'NEUTRAL';
   delta: number;
+}
+
+/**
+ * Plain-English coaching summary for the current draft state.
+ * Pure, deterministic, and generated from static brawler flags + map traits.
+ */
+export interface DraftCoachSummary {
+  suggestedRoleCallout: string;
+  yourWeakness: string;
+  enemyWeakness: string;
+  playstyleTip: string;
 }
 
 export interface Recommendation {
