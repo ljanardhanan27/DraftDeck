@@ -10,6 +10,7 @@ import type {
   PlayerProfile,
 } from '../types/draft';
 import {
+  buildDraftCoachSummary,
   getCompVulnerabilities,
   getCurrentPickContext,
   getSnakePickOrder,
@@ -193,5 +194,139 @@ describe('DraftEngine — Comp Vulnerability Alerts', () => {
     const state = makeState({ mapId: 2, bluePicks: [11, 13] });
     const alerts = getCompVulnerabilities(state, brawlerRecord, mapRecord);
     expect(alerts.map((alert) => alert.id)).not.toContain('NO_WALLBREAK');
+  });
+});
+
+describe('DraftEngine — Buffie meta & specialist rules', () => {
+  it('ranks Emz above Sandy on Hot Zone and Gem Grab', () => {
+    for (const mapId of [15000300, 15000007, 15000010]) {
+      const recs = recommendPicks(makeState({ mapId }), snapshot, brawlers, maps);
+      const emz = recs.find((rec) => rec.brawlerId === 16000030)!;
+      const sandy = recs.find((rec) => rec.brawlerId === 16000028)!;
+
+      expect(emz.score).toBeGreaterThan(sandy.score);
+      expect(emz.reasons.some((reason) => reason.label === 'S-Tier Buffie')).toBe(true);
+    }
+  });
+
+  it('proves the S-tier Buffie flag is what flips Emz over Sandy', () => {
+    const withoutBuffie = {
+      ...brawlers,
+      16000030: { ...brawlers[16000030]!, buffieTier: 'NONE' as const },
+    };
+    const recs = recommendPicks(makeState({ mapId: 15000010 }), snapshot, withoutBuffie, maps);
+    const emz = recs.find((rec) => rec.brawlerId === 16000030)!;
+    const sandy = recs.find((rec) => rec.brawlerId === 16000028)!;
+
+    expect(emz.score).toBeLessThan(sandy.score);
+  });
+
+  it('prioritises safe-rushers over low-DPS control on Kaboom Canyon', () => {
+    // RED first -> BLUE picks at slot 3 after Poco and Belle are locked.
+    const state = makeState({
+      mapId: 15000018, // Kaboom Canyon, no snapshot sample yet
+      firstPickTeam: 'RED',
+      bluePicks: [16000013], // Poco: safeDps 1
+      redPicks: [16000046], // Belle: no anti-aggro
+    });
+    const recs = recommendPicks(state, snapshot, brawlers, maps);
+
+    const mico = recs.find((rec) => rec.brawlerId === 16000075)!;
+    const colette = recs.find((rec) => rec.brawlerId === 16000039)!;
+    const nita = recs.find((rec) => rec.brawlerId === 16000008)!;
+    const eightBit = recs.find((rec) => rec.brawlerId === 16000027)!;
+    const gale = recs.find((rec) => rec.brawlerId === 16000035)!;
+    const lou = recs.find((rec) => rec.brawlerId === 16000041)!;
+    const gus = recs.find((rec) => rec.brawlerId === 16000061)!;
+
+    for (const carry of [mico, colette, nita, eightBit]) {
+      expect(carry.score).toBeGreaterThan(gale.score);
+      expect(carry.score).toBeGreaterThan(lou.score);
+      expect(carry.score).toBeGreaterThan(gus.score);
+    }
+
+    expect(mico.reasons.some((reason) => reason.label === 'Heist Safe Rusher')).toBe(true);
+    expect(mico.reasons.some((reason) => reason.label === 'Heist Safe Dive')).toBe(true);
+    expect(mico.breakdown.compBalance).toBeGreaterThanOrEqual(90);
+  });
+
+  it('boosts Bo into slow, dash-less enemy comps', () => {
+    const slow = recommendPicks(
+      makeState({
+        mapId: 15000007,
+        bluePicks: [16000013, 16000015], // Poco, Piper
+        redPicks: [16000030, 16000027], // Emz NORMAL, 8-Bit SLOW
+      }),
+      snapshot,
+      brawlers,
+      maps
+    );
+    const fast = recommendPicks(
+      makeState({
+        mapId: 15000007,
+        bluePicks: [16000013, 16000015],
+        redPicks: [16000039, 16000073], // Colette FAST, Chuck FAST
+      }),
+      snapshot,
+      brawlers,
+      maps
+    );
+
+    const boSlow = slow.find((rec) => rec.brawlerId === 16000014)!;
+    const boFast = fast.find((rec) => rec.brawlerId === 16000014)!;
+
+    expect(boSlow.breakdown.compBalance).toBeGreaterThan(boFast.breakdown.compBalance);
+    expect(boSlow.score).toBeGreaterThan(boFast.score);
+    expect(boSlow.reasons.some((reason) => reason.label === 'Punishes Slow Comps')).toBe(true);
+    expect(boFast.reasons.some((reason) => reason.label === 'Punishes Slow Comps')).toBe(false);
+  });
+});
+
+describe('DraftEngine — Casual coach summary', () => {
+  it('calls out low Heist safe damage and a slow enemy comp', () => {
+    const summary = buildDraftCoachSummary(
+      makeState({
+        mapId: 15000053, // Safe Zone (Heist)
+        bluePicks: [16000061, 16000021], // Gus, Gene: no safe DPS
+        redPicks: [16000030, 16000027], // Emz NORMAL, 8-Bit SLOW
+      }),
+      snapshot,
+      brawlers,
+      maps
+    );
+
+    expect(summary.suggestedRoleCallout).toContain('Safe Rusher');
+    expect(summary.yourWeakness).toContain('safe damage');
+    expect(summary.enemyWeakness).toContain('slow');
+    expect(summary.enemyWeakness).toContain('wallbreak');
+    expect(summary.playstyleTip.length).toBeGreaterThan(0);
+  });
+
+  it('flags zero enemy anti-aggro as a free Assassin game', () => {
+    const summary = buildDraftCoachSummary(
+      makeState({
+        mapId: 15000007,
+        bluePicks: [16000013], // Poco
+        redPicks: [16000046, 16000001], // Belle, Colt: zero anti-aggro
+      }),
+      snapshot,
+      brawlers,
+      maps
+    );
+
+    expect(summary.enemyWeakness).toContain('0 anti-aggro');
+    expect(summary.enemyWeakness).toContain('Assassin');
+  });
+
+  it('is deterministic for identical inputs', () => {
+    const state = makeState({
+      mapId: 15000053,
+      bluePicks: [16000061],
+      redPicks: [16000030],
+    });
+
+    expect(buildDraftCoachSummary(state, snapshot, brawlers, maps)).toEqual(
+      buildDraftCoachSummary(state, snapshot, brawlers, maps)
+    );
   });
 });

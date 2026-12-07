@@ -3,6 +3,7 @@ import type {
   BrawlerArchetype,
   BrawlerStaticMeta,
   CompVulnerabilityAlert,
+  DraftCoachSummary,
   DraftState,
   MapStaticMeta,
   MetaSnapshot,
@@ -11,6 +12,15 @@ import type {
   Recommendation,
   TeamSide,
 } from '../types/draft';
+import {
+  getBuffieTier,
+  getSafeDps,
+  getMobility,
+  buffieTierReasonTag,
+  heistSafeDpsReasonTag,
+  heistSafeDiveReasonTag,
+  punishesSlowCompsReasonTag,
+} from './buffieMeta';
 
 const WEIGHTS = {
   meta: 0.30,
@@ -118,13 +128,25 @@ export function recommendPicks(
     const stat = mapStatsById.get(brawler.id);
     const wrDelta = stat ? stat.winRate - 0.5 : 0;
     const prBonus = stat ? Math.min(stat.pickRate * 0.4, 0.05) : 0;
-    const metaScore = clamp(0.5 + wrDelta * 3.2 + prBonus, 0, 1);
+    const buffieTier = getBuffieTier(brawler);
+    const buffieScoreDelta =
+      buffieTier === 'S' ? 0.055 : buffieTier === 'A' ? 0.025 : 0;
+    const isLowSample = !stat || stat.games < 30;
+    const buffieMetaFloor = buffieTier === 'S' && isLowSample ? 0.72 : 0;
+    const metaScore = clamp(
+      Math.max(0.5 + wrDelta * 3.2 + prBonus, buffieMetaFloor),
+      0,
+      1
+    );
     if (stat && stat.winRate >= 0.54) {
       reasons.push({
         label: `${(stat.winRate * 100).toFixed(1)}% Map WR`,
         impact: 'POSITIVE',
         delta: wrDelta,
       });
+    }
+    if (buffieTier === 'S' || buffieTier === 'A') {
+      reasons.push(buffieTierReasonTag(buffieTier));
     }
 
     // 2. Counter Score vs Enemies
@@ -212,6 +234,49 @@ export function recommendPicks(
         reasons.push({ label: 'Vision / Bush Control', impact: 'POSITIVE', delta: 0.04 });
       }
     }
+
+    // Heist safe pressure: by Pick 2/3, a team without safe DPS is losing the DPS race.
+    const isHeist = mapMeta?.mode === 'heist';
+    const candidateSafeDps = getSafeDps(brawler);
+    const allyHasHighSafeDps = allyMeta.some((a) => getSafeDps(a) >= 4);
+    const hasSafeDive = brawler.gimmickTags?.includes('HEIST_SAFE_DIVE') ?? false;
+    const enemyHasAntiAggro = ctx.enemies.some((id) => brawlers[id]?.hasAntiAggro);
+    let heistScoreDelta = 0;
+
+    if (isHeist && ctx.allies.length >= 1 && ctx.allies.length < 3) {
+      if (candidateSafeDps >= 4) {
+        compScore += 0.35;
+        heistScoreDelta += 0.045;
+        reasons.push(heistSafeDpsReasonTag(candidateSafeDps));
+      } else if (!allyHasHighSafeDps) {
+        compScore -= 0.25;
+        heistScoreDelta -= 0.02;
+        reasons.push({ label: 'No Safe DPS', impact: 'NEGATIVE', delta: -0.045 });
+      }
+
+      if (hasSafeDive && !enemyHasAntiAggro) {
+        compScore += 0.2;
+        heistScoreDelta += 0.02;
+        reasons.push(heistSafeDiveReasonTag());
+      }
+    }
+
+    // Bo's mines punish slow, dash-less comps on lane/chokepoint maps.
+    const hasMineTrap = brawler.gimmickTags?.includes('MINE_TRAP_CONTROL') ?? false;
+    const isChokeMap =
+      (mapMeta?.traits.wallDensity ?? 0) >= 3 || (mapMeta?.traits.bushDensity ?? 0) >= 3;
+    const slowOrNormalEnemies = ctx.enemies.filter((id) => {
+      const enemy = brawlers[id];
+      if (!enemy) return false;
+      const mobility = getMobility(enemy);
+      return mobility === 'SLOW' || mobility === 'NORMAL';
+    }).length;
+
+    if (hasMineTrap && slowOrNormalEnemies >= 2 && isChokeMap) {
+      compScore += 0.35;
+      reasons.push(punishesSlowCompsReasonTag());
+    }
+
     compScore = clamp(compScore, 0, 1);
 
     // 6. Personalization (Playstyle + Skill Floor + Power Level)
@@ -242,7 +307,9 @@ export function recommendPicks(
       synergyScore * WEIGHTS.synergy +
       pickOrderScore * WEIGHTS.pickOrder +
       compScore * WEIGHTS.compBalance +
-      personalScore * WEIGHTS.personalization;
+      personalScore * WEIGHTS.personalization +
+      buffieScoreDelta +
+      heistScoreDelta;
 
     results.push({
       brawlerId: brawler.id,
@@ -339,4 +406,153 @@ export function getCompVulnerabilities(
   }
 
   return alerts;
+}
+
+/**
+ * Returns the strongest still-available brawler on the selected map, used to make the
+ * coach fallback concrete without adding UI state.
+ */
+function topAvailableMetaBrawler(
+  state: DraftState,
+  snapshot: MetaSnapshot,
+  brawlers: Record<number, BrawlerStaticMeta>
+): string | null {
+  const stats = snapshot.mapMeta[String(state.mapId)]?.[state.rankTier] ?? [];
+  const unavailable = new Set([
+    ...state.blueBans,
+    ...state.redBans,
+    ...state.globalBans,
+    ...state.bluePicks,
+    ...state.redPicks,
+  ]);
+
+  const ranked = [...stats].sort(
+    (a, b) =>
+      b.winRate - a.winRate ||
+      b.pickRate - a.pickRate ||
+      b.games - a.games ||
+      a.brawlerId - b.brawlerId
+  );
+
+  for (const stat of ranked) {
+    if (unavailable.has(stat.brawlerId)) continue;
+    const brawler = brawlers[stat.brawlerId];
+    if (brawler) return brawler.name;
+  }
+
+  return null;
+}
+
+/**
+ * Casual, plain-English coaching for the current draft.
+ *
+ * Pure and deterministic: only static brawler flags, map traits, and the public meta
+ * snapshot are inspected. It intentionally avoids scores so it can be read at a glance
+ * during a 15-second pick timer.
+ */
+export function buildDraftCoachSummary(
+  state: DraftState,
+  snapshot: MetaSnapshot,
+  brawlers: Record<number, BrawlerStaticMeta>,
+  maps: Record<number, MapStaticMeta>
+): DraftCoachSummary {
+  const map = maps[state.mapId];
+  const mode = map?.mode;
+  const isHeist = mode === 'heist';
+  const isHighWall = (map?.traits.wallDensity ?? 0) >= 3;
+  const isBushy = (map?.traits.bushDensity ?? 0) >= 4;
+
+  const blue = state.bluePicks
+    .map((brawlerId) => brawlers[brawlerId])
+    .filter((brawler): brawler is BrawlerStaticMeta => Boolean(brawler));
+  const red = state.redPicks
+    .map((brawlerId) => brawlers[brawlerId])
+    .filter((brawler): brawler is BrawlerStaticMeta => Boolean(brawler));
+
+  const blueSafeDps = blue.length ? Math.max(...blue.map(getSafeDps)) : 0;
+  const enemySafeDps = red.length ? Math.max(...red.map(getSafeDps)) : 0;
+  const blueHasAntiAggro = blue.some((brawler) => brawler.hasAntiAggro);
+  const blueHasWallbreak = blue.some((brawler) => brawler.hasWallbreak);
+  const blueHasScout = blue.some((brawler) => brawler.hasBushScout);
+  const enemyHasAntiAggro = red.some((brawler) => brawler.hasAntiAggro);
+  const enemyHasWallbreak = red.some((brawler) => brawler.hasWallbreak);
+  const enemyHasAssassin = red.some((brawler) =>
+    brawler.archetypes.includes('ASSASSIN')
+  );
+  const enemyHasThrower = red.some((brawler) =>
+    brawler.archetypes.includes('THROWER')
+  );
+  const slowEnemies = red.filter((brawler) => {
+    const mobility = getMobility(brawler);
+    return mobility === 'SLOW' || mobility === 'NORMAL';
+  }).length;
+
+  let suggestedRoleCallout: string;
+  if (isHeist && blueSafeDps < 4) {
+    suggestedRoleCallout = 'Pick a Safe Rusher (4+ safe damage)';
+  } else if (enemyHasAssassin && !blueHasAntiAggro) {
+    suggestedRoleCallout = 'Pick a Tank Counter / Anti-Aggro';
+  } else if (isHighWall && !blueHasWallbreak) {
+    suggestedRoleCallout = 'Pick a Wallbreaker';
+  } else if (isBushy && !blueHasScout) {
+    suggestedRoleCallout = 'Pick a Bush Scout';
+  } else {
+    const topMeta = topAvailableMetaBrawler(state, snapshot, brawlers);
+    suggestedRoleCallout = topMeta
+      ? `Pick a flexible controller (e.g., ${topMeta})`
+      : 'Pick a flexible lane controller';
+  }
+
+  let yourWeakness: string;
+  if (isHeist && blueSafeDps < 4) {
+    yourWeakness = 'Low Heist safe damage — you need a DPS or dive brawler.';
+  } else if (blue.length === 0) {
+    yourWeakness = 'No picks yet — start with a safe, flexible brawler.';
+  } else if (!blueHasAntiAggro) {
+    yourWeakness = 'No anti-aggro — vulnerable to Assassins.';
+  } else if (isHighWall && !blueHasWallbreak) {
+    yourWeakness = 'No wallbreak — enemy walls will stall your push.';
+  } else if (isBushy && !blueHasScout) {
+    yourWeakness = 'No bush vision — you are walking into ambushes.';
+  } else {
+    yourWeakness = 'Your comp is balanced — no glaring hole right now.';
+  }
+
+  let enemyWeakness: string;
+  if (red.length === 0) {
+    enemyWeakness = 'Enemy has not picked yet — keep your options flexible.';
+  } else if (slowEnemies >= 2 && !enemyHasWallbreak) {
+    enemyWeakness = 'Enemy is slow & lacks wallbreak — Bo mines or Throwers dominate.';
+  } else if (!enemyHasAntiAggro) {
+    enemyWeakness = 'Enemy has 0 anti-aggro — free Assassin game.';
+  } else if (isHeist && enemySafeDps < 4) {
+    enemyWeakness = 'Enemy lacks safe burst — out-DPS them at the safe.';
+  } else if (enemyHasThrower && !blueHasWallbreak) {
+    enemyWeakness = 'Enemy throwers are exposed — dive them with an Assassin.';
+  } else if (slowEnemies === 0) {
+    enemyWeakness = 'Enemy is highly mobile — use walls and mines to slow their engage.';
+  } else {
+    enemyWeakness = 'Enemy comp is stable — win the first lane fight and snowball.';
+  }
+
+  let playstyleTip: string;
+  if (isHeist && blueSafeDps >= 4) {
+    playstyleTip = 'Win lane control first, then rush safe together.';
+  } else if (isHeist) {
+    playstyleTip = 'Poke from range and look for a dive window before their safe DPS scales.';
+  } else if (mode === 'gemGrab') {
+    playstyleTip = 'Control the middle gem spawn and reset only when ahead.';
+  } else if (mode === 'hotZone') {
+    playstyleTip = 'Contest the zone as a trio and trade health for ticks.';
+  } else if (mode === 'brawlBall') {
+    playstyleTip = 'Clear walls early and push the ball after a kill.';
+  } else if (mode === 'knockout' || mode === 'bounty') {
+    playstyleTip = 'Play for picks and avoid overextending without vision.';
+  } else if (isBushy) {
+    playstyleTip = 'Play patient poke and hold mid bushes.';
+  } else {
+    playstyleTip = 'Group up, take one lane, and convert a kill into objective pressure.';
+  }
+
+  return { suggestedRoleCallout, yourWeakness, enemyWeakness, playstyleTip };
 }

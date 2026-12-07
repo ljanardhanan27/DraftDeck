@@ -5,16 +5,19 @@
     "archetypes": [
       "DAMAGE_DEALER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "AGGRO",
       "BURST"
     ],
-    "skillFloor": 3,
+    "skillFloor": 2,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.72,
+    "buffieTier": "A",
+    "safeDps": 3,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000001,
@@ -32,7 +35,9 @@
     "hasWallbreak": true,
     "hasAntiAggro": false,
     "hasBushScout": false,
-    "blindPickSafety": 0.62
+    "blindPickSafety": 0.62,
+    "safeDps": 5,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000002,
@@ -40,16 +45,19 @@
     "archetypes": [
       "TANK"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "AGGRO",
       "BURST"
     ],
-    "skillFloor": 3,
+    "skillFloor": 1,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.68,
+    "buffieTier": "A",
+    "safeDps": 5,
+    "mobility": "FAST"
   },
   {
     "id": 16000003,
@@ -67,7 +75,9 @@
     "hasWallbreak": true,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.72
+    "blindPickSafety": 0.72,
+    "safeDps": 5,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000004,
@@ -85,7 +95,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": true,
-    "blindPickSafety": 0.74
+    "blindPickSafety": 0.74,
+    "safeDps": 2,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000005,
@@ -136,7 +148,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.5,
+    "safeDps": 2,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000008,
@@ -144,16 +158,22 @@
     "archetypes": [
       "DAMAGE_DEALER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
-      "BURST"
+      "AGGRO",
+      "CONTROL"
     ],
-    "skillFloor": 3,
+    "skillFloor": 1,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.8,
+    "buffieTier": "S",
+    "safeDps": 5,
+    "mobility": "NORMAL",
+    "gimmickTags": [
+      "BUFFIE_CARRY"
+    ]
   },
   {
     "id": 16000009,
@@ -178,16 +198,19 @@
     "archetypes": [
       "TANK"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "AGGRO",
       "BURST"
     ],
-    "skillFloor": 3,
+    "skillFloor": 1,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.65,
+    "buffieTier": "A",
+    "safeDps": 3,
+    "mobility": "FAST"
   },
   {
     "id": 16000011,
@@ -221,7 +244,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.5,
+    "safeDps": 4,
+    "mobility": "FAST"
   },
   {
     "id": 16000013,
@@ -238,7 +263,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.5,
+    "safeDps": 1,
+    "mobility": "SLOW"
   },
   {
     "id": 16000014,
@@ -246,16 +273,23 @@
     "archetypes": [
       "CONTROLLER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
-      "BURST"
+      "CONTROL",
+      "POKE"
     ],
-    "skillFloor": 3,
+    "skillFloor": 2,
     "hasWallbreak": false,
     "hasAntiAggro": true,
-    "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "hasBushScout": true,
+    "blindPickSafety": 0.84,
+    "buffieTier": "S",
+    "safeDps": 2,
+    "mobility": "NORMAL",
+    "gimmickTags": [
+      "MINE_TRAP_CONTROL",
+      "BUFFIE_CARRY"
+    ]
   },
   {
     "id": 16000015,
@@ -272,7 +306,9 @@
     "hasWallbreak": true,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.72
+    "blindPickSafety": 0.72,
+    "safeDps": 2,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000016,
@@ -289,7 +325,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.5,
+    "safeDps": 1,
+    "mobility": "SLOW"
   },
   {
     "id": 16000017,
@@ -306,7 +344,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.5,
+    "safeDps": 2,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000018,
@@ -340,7 +380,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.5,
+    "safeDps": 2,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000020,
@@ -376,7 +418,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": true,
-    "blindPickSafety": 0.86
+    "blindPickSafety": 0.86,
+    "safeDps": 1,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000022,
@@ -453,16 +497,22 @@
     "archetypes": [
       "TANK"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "AGGRO",
       "BURST"
     ],
-    "skillFloor": 3,
+    "skillFloor": 2,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.74,
+    "buffieTier": "S",
+    "safeDps": 4,
+    "mobility": "FAST",
+    "gimmickTags": [
+      "BUFFIE_CARRY"
+    ]
   },
   {
     "id": 16000027,
@@ -470,16 +520,22 @@
     "archetypes": [
       "DAMAGE_DEALER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
-      "BURST"
+      "CONTROL",
+      "POKE"
     ],
-    "skillFloor": 3,
+    "skillFloor": 1,
     "hasWallbreak": false,
-    "hasAntiAggro": true,
+    "hasAntiAggro": false,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.72,
+    "buffieTier": "S",
+    "safeDps": 5,
+    "mobility": "SLOW",
+    "gimmickTags": [
+      "BUFFIE_CARRY"
+    ]
   },
   {
     "id": 16000028,
@@ -496,7 +552,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": true,
-    "blindPickSafety": 0.76
+    "blindPickSafety": 0.76,
+    "safeDps": 1,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000029,
@@ -521,16 +579,22 @@
     "archetypes": [
       "CONTROLLER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "CONTROL",
       "BURST"
     ],
-    "skillFloor": 3,
+    "skillFloor": 1,
     "hasWallbreak": false,
     "hasAntiAggro": true,
-    "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "hasBushScout": true,
+    "blindPickSafety": 0.92,
+    "buffieTier": "S",
+    "safeDps": 3,
+    "mobility": "NORMAL",
+    "gimmickTags": [
+      "BUFFIE_CARRY"
+    ]
   },
   {
     "id": 16000031,
@@ -538,16 +602,22 @@
     "archetypes": [
       "CONTROLLER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
-      "BURST"
+      "CONTROL",
+      "POKE"
     ],
     "skillFloor": 3,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.86,
+    "buffieTier": "S",
+    "safeDps": 3,
+    "mobility": "NORMAL",
+    "gimmickTags": [
+      "BUFFIE_CARRY"
+    ]
   },
   {
     "id": 16000032,
@@ -599,7 +669,10 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": true,
-    "blindPickSafety": 0.8
+    "blindPickSafety": 0.8,
+    "buffieTier": "A",
+    "safeDps": 1,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000036,
@@ -669,7 +742,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.68
+    "blindPickSafety": 0.68,
+    "safeDps": 5,
+    "mobility": "FAST"
   },
   {
     "id": 16000040,
@@ -704,7 +779,10 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.7
+    "blindPickSafety": 0.7,
+    "buffieTier": "A",
+    "safeDps": 1,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000042,
@@ -722,7 +800,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": false,
     "hasBushScout": false,
-    "blindPickSafety": 0.78
+    "blindPickSafety": 0.78,
+    "safeDps": 1,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000043,
@@ -739,7 +819,10 @@
     "hasWallbreak": false,
     "hasAntiAggro": false,
     "hasBushScout": false,
-    "blindPickSafety": 0.22
+    "blindPickSafety": 0.22,
+    "buffieTier": "A",
+    "safeDps": 3,
+    "mobility": "FAST"
   },
   {
     "id": 16000044,
@@ -792,7 +875,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": false,
     "hasBushScout": false,
-    "blindPickSafety": 0.88
+    "blindPickSafety": 0.88,
+    "safeDps": 2,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000047,
@@ -851,16 +936,19 @@
     "archetypes": [
       "CONTROLLER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "CONTROL",
       "BURST"
     ],
-    "skillFloor": 3,
+    "skillFloor": 2,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.7,
+    "buffieTier": "A",
+    "safeDps": 4,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000051,
@@ -1031,7 +1119,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.9
+    "blindPickSafety": 0.9,
+    "safeDps": 1,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000062,
@@ -1227,16 +1317,22 @@
     "archetypes": [
       "CONTROLLER"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "AGGRO",
       "BURST"
     ],
     "skillFloor": 3,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.58,
+    "buffieTier": "A",
+    "safeDps": 4,
+    "mobility": "FAST",
+    "gimmickTags": [
+      "HEIST_SAFE_DIVE"
+    ]
   },
   {
     "id": 16000074,
@@ -1261,16 +1357,21 @@
     "archetypes": [
       "ASSASSIN"
     ],
-    "preferredLane": "MID",
+    "preferredLane": "LANE",
     "playstyles": [
-      "POKE",
+      "AGGRO",
       "BURST"
     ],
     "skillFloor": 3,
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.5
+    "blindPickSafety": 0.5,
+    "safeDps": 4,
+    "mobility": "FAST",
+    "gimmickTags": [
+      "HEIST_SAFE_DIVE"
+    ]
   },
   {
     "id": 16000076,
@@ -1323,7 +1424,12 @@
     "hasWallbreak": false,
     "hasAntiAggro": false,
     "hasBushScout": false,
-    "blindPickSafety": 0.6
+    "blindPickSafety": 0.6,
+    "safeDps": 4,
+    "mobility": "FAST",
+    "gimmickTags": [
+      "HEIST_SAFE_DIVE"
+    ]
   },
   {
     "id": 16000079,
@@ -1340,7 +1446,9 @@
     "hasWallbreak": false,
     "hasAntiAggro": true,
     "hasBushScout": false,
-    "blindPickSafety": 0.85
+    "blindPickSafety": 0.85,
+    "safeDps": 2,
+    "mobility": "NORMAL"
   },
   {
     "id": 16000080,

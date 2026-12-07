@@ -24,6 +24,7 @@ import { MapPreviewDrawer, MapThumbnail } from './components/MapPreview';
 import { StatsReviewPanel } from './components/StatsReviewPanel';
 import { WinProbabilityBar } from './components/WinProbabilityBar';
 import {
+  buildDraftCoachSummary,
   getCompVulnerabilities,
   getCurrentPickContext,
   recommendBans,
@@ -232,6 +233,11 @@ export default function App() {
     if (!snapshot) return [];
     return recommendPicks(draft, snapshot, BRAWLER_MAP, MAP_RECORD, player ?? undefined);
   }, [draft, snapshot, player]);
+
+  const coachSummary = useMemo(() => {
+    if (!snapshot) return null;
+    return buildDraftCoachSummary(draft, snapshot, BRAWLER_MAP, MAP_RECORD);
+  }, [draft, snapshot]);
 
   const banRecommendations = useMemo(() => {
     if (!snapshot) return [];
@@ -1006,6 +1012,33 @@ export default function App() {
                   <span>{alert.message}</span>
                 </div>
               ))}
+            </div>
+          )}
+
+          {actionMode === 'PICK' && coachSummary && (
+            <div className="mb-3 rounded-xl border border-blue-400/30 bg-blue-500/5 p-3">
+              <div className="flex items-start gap-2">
+                <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-black uppercase tracking-wider text-blue-300">
+                    Coach: {coachSummary.suggestedRoleCallout}
+                  </p>
+                  <div className="mt-1.5 grid gap-1 text-[11px] font-semibold text-slate-300 sm:grid-cols-2">
+                    <p>
+                      <span className="font-black text-amber-300">Your flaw:</span>{' '}
+                      {coachSummary.yourWeakness}
+                    </p>
+                    <p>
+                      <span className="font-black text-emerald-300">Punish:</span>{' '}
+                      {coachSummary.enemyWeakness}
+                    </p>
+                  </div>
+                  <p className="mt-1 text-[11px] font-semibold text-slate-400">
+                    <span className="font-black text-slate-300">Game plan:</span>{' '}
+                    {coachSummary.playstyleTip}
+                  </p>
+                </div>
+              </div>
             </div>
           )}
 
