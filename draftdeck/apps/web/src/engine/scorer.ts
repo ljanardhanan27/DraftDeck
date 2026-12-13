@@ -13,22 +13,39 @@ import type {
   TeamSide,
 } from '../types/draft';
 import {
-  getBuffieTier,
   getSafeDps,
   getMobility,
-  buffieTierReasonTag,
   heistSafeDpsReasonTag,
   heistSafeDiveReasonTag,
   punishesSlowCompsReasonTag,
 } from './buffieMeta';
+import {
+  getBrawlerTrend,
+  getTrendReasonTag,
+} from './trendAnalyzer';
+import {
+  getMapArchetypeBonus,
+  archetypeBonusToScore,
+  getArchetypeBonusReason,
+} from './mapArchetypeWeights';
+import {
+  computeDynamicBuffieTier,
+  getDynamicBuffieScoreDelta,
+  getDynamicBuffieReasonTag,
+} from './dynamicBuffieTier';
+import {
+  getEnemyPredictedWeakness,
+} from './enemyCompPredictor';
 
 const WEIGHTS = {
-  meta: 0.30,
-  counter: 0.25,
-  synergy: 0.15,
-  pickOrder: 0.12,
-  compBalance: 0.10,
-  personalization: 0.08,
+  meta: 0.22,
+  counter: 0.23,
+  synergy: 0.13,
+  pickOrder: 0.11,
+  compBalance: 0.09,
+  personalization: 0.07,
+  trend: 0.05,
+  mapArchetype: 0.10,
 } as const;
 
 /** Fallback counter rules when empirical sample size < 30 games */
@@ -92,7 +109,8 @@ export function recommendPicks(
   snapshot: MetaSnapshot,
   brawlers: Record<number, BrawlerStaticMeta>,
   maps: Record<number, MapStaticMeta>,
-  player?: PlayerProfile
+  player?: PlayerProfile,
+  skipEnemyPrediction = false
 ): Recommendation[] {
   const ctx = getCurrentPickContext(state);
   if (!ctx.activeTeam) return [];
@@ -124,15 +142,17 @@ export function recommendPicks(
       continue;
     }
 
-    // 1. Map & Rank Meta Score
+    // 1. Map & Rank Meta Score (with dynamic buffie tier + map archetype bonus)
     const stat = mapStatsById.get(brawler.id);
     const wrDelta = stat ? stat.winRate - 0.5 : 0;
     const prBonus = stat ? Math.min(stat.pickRate * 0.4, 0.05) : 0;
-    const buffieTier = getBuffieTier(brawler);
-    const buffieScoreDelta =
-      buffieTier === 'S' ? 0.055 : buffieTier === 'A' ? 0.025 : 0;
+
+    // Dynamic Buffie Tier: computed from live stats, falls back to static
+    const dynamicBuffieTier = computeDynamicBuffieTier(brawler, stat);
+    const isDynamicBuffie = Boolean(stat && stat.games >= 30);
+    const buffieScoreDelta = getDynamicBuffieScoreDelta(dynamicBuffieTier);
     const isLowSample = !stat || stat.games < 30;
-    const buffieMetaFloor = buffieTier === 'S' && isLowSample ? 0.72 : 0;
+    const buffieMetaFloor = (dynamicBuffieTier === 'S' || dynamicBuffieTier === 'A') && isLowSample ? 0.72 : 0;
     const metaScore = clamp(
       Math.max(0.5 + wrDelta * 3.2 + prBonus, buffieMetaFloor),
       0,
@@ -145,8 +165,41 @@ export function recommendPicks(
         delta: wrDelta,
       });
     }
-    if (buffieTier === 'S' || buffieTier === 'A') {
-      reasons.push(buffieTierReasonTag(buffieTier));
+    const buffieReason = getDynamicBuffieReasonTag(dynamicBuffieTier, isDynamicBuffie);
+    if (buffieReason) reasons.push(buffieReason);
+
+    // Map Archetype Bonus: how much this map favors this brawler's archetypes
+    const mapArchetypeBonus = getMapArchetypeBonus(brawler, mapMeta);
+    const mapArchetypeScore = archetypeBonusToScore(mapArchetypeBonus);
+    const archetypeReason = getArchetypeBonusReason(brawler, mapMeta);
+    if (archetypeReason) reasons.push(archetypeReason);
+
+    // Patch Recency Boost: Small boost for brawlers changed in latest balance patch
+    let patchBoost = 0;
+    const changedBrawlers = snapshot.changedBrawlers ?? [];
+    const postPatchMatches = snapshot.postPatchMatches ?? 0;
+    const isRecentPatch = postPatchMatches > 0 && changedBrawlers.length > 0;
+    if (isRecentPatch && changedBrawlers.includes(brawler.id)) {
+      const dataConfidence = Math.min(postPatchMatches / 500, 1);
+      patchBoost = 0.03 + dataConfidence * 0.05;
+      reasons.push({
+        label: `Patch ${snapshot.patchVersion ?? "recent"} Changes`,
+        impact: "POSITIVE",
+        delta: patchBoost,
+      });
+    }
+
+    // Trend Score: Week-over-week rising/falling signals
+    let trendScore = 0.5;
+    const trendSignal = getBrawlerTrend(snapshot, state.mapId, state.rankTier, brawler.id);
+    if (trendSignal) {
+      const { trend, magnitude } = trendSignal;
+      const trendValue =
+        trend === 'RISING_WR' || trend === 'RISING_PR' || trend === 'META_DEFINING'
+          ? 0.5 + magnitude * 0.4
+          : 0.5 - magnitude * 0.3;
+      trendScore = clamp(trendValue, 0, 1);
+      reasons.push(getTrendReasonTag(trendSignal));
     }
 
     // 2. Counter Score vs Enemies
@@ -185,6 +238,7 @@ export function recommendPicks(
     const synergyScore = clamp(0.5 + avgSynergyDelta * 4.0, 0, 1);
 
     // 4. Pick-Order Safety (Early Blind Safety vs. 6th-Pick Specialists)
+    // Enhanced for slots 3-4: predict enemy comp to punish missing answers
     let pickOrderScore = 0.5;
     if (ctx.slot <= 2) {
       pickOrderScore = clamp(0.2 + brawler.blindPickSafety * 0.8, 0, 1);
@@ -192,6 +246,29 @@ export function recommendPicks(
         reasons.push({ label: 'Safe Early Pick', impact: 'POSITIVE', delta: 0.05 });
       } else if (brawler.blindPickSafety <= 0.35) {
         reasons.push({ label: 'Risky Early Pick', impact: 'NEGATIVE', delta: -0.06 });
+      }
+    } else if (ctx.slot === 3 || ctx.slot === 4) {
+      // Mid-draft: use enemy comp prediction to find punish opportunities
+      let enemyWeakness = null;
+      if (!skipEnemyPrediction) {
+        enemyWeakness = getEnemyPredictedWeakness(state, snapshot, brawlers, maps);
+      }
+      const canPunishWeakness = enemyWeakness && (
+        (enemyWeakness.type === 'NO_ANTI_AGGRO' && (brawler.archetypes.includes('ASSASSIN') || brawler.archetypes.includes('TANK'))) ||
+        (enemyWeakness.type === 'NO_WALLBREAK' && brawler.archetypes.includes('THROWER')) ||
+        (enemyWeakness.type === 'NO_BUSH_SCOUT' && brawler.hasBushScout)
+      );
+
+      if (canPunishWeakness && enemyWeakness) {
+        pickOrderScore = 0.9;
+        reasons.push({
+          label: `Punishes Enemy ${enemyWeakness.type.replace('NO_', '').replace('_', ' ')}`,
+          impact: 'POSITIVE',
+          delta: 0.08 * enemyWeakness.severity,
+        });
+      } else {
+        // Standard mid-draft safety
+        pickOrderScore = clamp(0.3 + brawler.blindPickSafety * 0.6, 0, 1);
       }
     } else if (ctx.slot === 6) {
       const enemyHasAntiAggro = ctx.enemies.some((id) => brawlers[id]?.hasAntiAggro);
@@ -308,8 +385,11 @@ export function recommendPicks(
       pickOrderScore * WEIGHTS.pickOrder +
       compScore * WEIGHTS.compBalance +
       personalScore * WEIGHTS.personalization +
+      trendScore * WEIGHTS.trend +
+      mapArchetypeScore * WEIGHTS.mapArchetype +
       buffieScoreDelta +
-      heistScoreDelta;
+      heistScoreDelta +
+      patchBoost;
 
     results.push({
       brawlerId: brawler.id,
@@ -325,6 +405,8 @@ export function recommendPicks(
         pickOrder: Math.round(pickOrderScore * 100),
         compBalance: Math.round(compScore * 100),
         personalization: Math.round(personalScore * 100),
+        trend: Math.round(trendScore * 100),
+        mapArchetype: Math.round(mapArchetypeScore * 100),
       },
     });
   }
@@ -342,11 +424,29 @@ export function recommendBans(
   const unavailable = new Set([...state.blueBans, ...state.globalBans]);
   const weHaveFirstPick = state.firstPickTeam === 'BLUE';
 
+  const changedBrawlers = new Set(snapshot.changedBrawlers ?? []);
+  const postPatchMatches = snapshot.postPatchMatches ?? 0;
+  const isRecentPatch = postPatchMatches > 0 && changedBrawlers.size > 0;
+
   const ranked = stats
     .filter((s) => !unavailable.has(s.brawlerId) && brawlers[s.brawlerId])
     .map((s) => {
       const dominance = Math.max(0, s.winRate - 0.5) * Math.sqrt(s.pickRate);
-      return { stat: s, dominance };
+      // Patch awareness: boost recently changed brawlers that are performing well
+      let patchBoost = 0;
+      if (isRecentPatch && changedBrawlers.has(s.brawlerId) && s.winRate > 0.52) {
+        const dataConfidence = Math.min(postPatchMatches / 500, 1);
+        patchBoost = dominance * 0.15 * dataConfidence; // Up to 15% boost
+      }
+
+      // Meta-warping detection: WR > 55% AND PR > 25% = must-ban if enemy has 1st pick
+      let metaWarpingBoost = 0;
+      const isMetaWarping = s.winRate > 0.55 && s.pickRate > 0.25;
+      if (isMetaWarping && !weHaveFirstPick) {
+        metaWarpingBoost = dominance * 0.5; // 50% boost for meta-warping brawlers
+      }
+
+      return { stat: s, dominance: dominance + patchBoost + metaWarpingBoost, isMetaWarping };
     })
     .sort((a, b) => b.dominance - a.dominance);
 
@@ -354,15 +454,18 @@ export function recommendBans(
     .slice(0, 8)
     .map((item, idx) => {
       const leaveOpenPenalty = weHaveFirstPick && idx === 0 ? 0.55 : 1.0;
+      const isMetaWarping = item.isMetaWarping && !weHaveFirstPick;
       return {
         brawlerId: item.stat.brawlerId,
         priority: Math.round(item.dominance * 1000 * leaveOpenPenalty),
         reason:
           weHaveFirstPick && idx === 0
             ? 'Consider leaving open for your 1st Pick'
-            : weHaveFirstPick
-              ? 'Blocks strong enemy 2nd/3rd pick'
-              : 'Denies S-tier enemy 1st Pick',
+            : isMetaWarping
+              ? '🚨 META-WARPING: Must ban if enemy has 1st pick!'
+              : weHaveFirstPick
+                ? 'Blocks strong enemy 2nd/3rd pick'
+                : 'Denies S-tier enemy 1st Pick',
       };
     })
     .sort((a, b) => b.priority - a.priority);

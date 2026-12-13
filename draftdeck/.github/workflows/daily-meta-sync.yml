@@ -1,44 +1,206 @@
-name: Daily Ranked Meta Sync
+﻿name: Daily Meta Sync
 
 on:
   schedule:
-    - cron: '0 4 * * *' # Runs daily at 04:00 UTC (free on public repos)
+    # Run daily at 03:00 UTC (after most regions'"'"' daily reset)
+    - cron: '"'"'0 3 * * *'"'"'
   workflow_dispatch:
+    inputs:
+      patch_version:
+        description: '"'"'Supercell patch version (e.g., v58.182) - optional, for manual runs after balance changes'"'"'
+        required: false
+        type: string
+      force_retrain:
+        description: '"'"'Force model retraining even with sufficient data'"'"'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: write  # needed to commit updated JSON files
+  actions: read
+
+env:
+  # Configured in GitHub repository Settings -> Secrets -> Actions
+  SUPERCELL_API_TOKEN: ${{ secrets.SUPERCELL_API_TOKEN }}
+  PYTHON_VERSION: '"'"'3.11'"'"'
 
 jobs:
   sync-meta:
+    name: Crawl -> Aggregate -> Train -> Sync Catalog
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0  # needed for commit history
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: '"'"'pip'"'"'
+          cache-dependency-path: |
+            pipeline/requirements.txt
 
-      - name: Install pipeline dependencies
-        run: pip install -r pipeline/requirements.txt
-
-      - name: Crawl recent 3v3 battlelogs
-        env:
-          BRAWL_API_TOKEN: ${{ secrets.BRAWL_API_TOKEN }}
-        run: python pipeline/crawler.py --max-players 300 --out pipeline/raw_matches/latest.jsonl
-
-      - name: Aggregate Bayesian meta snapshot
-        run: python pipeline/aggregator.py --input pipeline/raw_matches/latest.jsonl --output apps/web/public/data/meta-snapshot.json
-
-      - name: Commit updated meta snapshot
+      - name: Install Python dependencies
         run: |
-          git config user.name "draftdeck-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add apps/web/public/data/meta-snapshot.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(meta): daily snapshot sync"
-            git push
-          else
-            echo "No meta changes to commit."
+          pip install --upgrade pip
+          pip install -r pipeline/requirements.txt
+
+      - name: Verify API token
+        if: env.SUPERCELL_API_TOKEN == '"'"'"
+        run: |
+          echo "::error::SUPERCELL_API_TOKEN secret not configured. Add it in Settings -> Secrets -> Actions"
+          exit 1
+
+      # Step 1: Crawl fresh battlelogs via Official Supercell API
+      - name: Crawl battlelogs
+        id: crawl
+        run: |
+          python pipeline/crawler.py \
+            --max-players 300 \
+            --out pipeline/raw_matches/latest.jsonl
+        env:
+          SUPERCELL_API_TOKEN: ${{ secrets.SUPERCELL_API_TOKEN }}
+
+      - name: Upload raw matches artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-matches
+          path: pipeline/raw_matches/latest.jsonl
+          retention-days: 2
+
+      # Step 2: Aggregate into meta-snapshot.json
+      - name: Aggregate meta snapshot
+        id: aggregate
+        run: |
+        run: |
+          PATCH_DATE="${{ github.event.inputs.patch_version || 'auto' }}"
+          PATCH_VERSION="${{ github.event.inputs.patch_version }}"
+          if [ "$PATCH_DATE" = "auto" ]; then
+            # Try to infer from latest match battleTime
+            PATCH_DATE=$(python -c "
+import json, sys
+from datetime import datetime, timezone
+with open('pipeline/raw_matches/latest.jsonl') as f:
+    for line in f:
+        m = json.loads(line)
+        if m.get('battleTime'):
+            dt = datetime.strptime(m['battleTime'][:15], '%Y%m%dT%H%M%S').replace(tzinfo=timezone.utc)
+            print(dt.strftime('%Y-%m-%d'))
+            break
+")
+            PATCH_VERSION=""
           fi
+          echo "patch_date=$PATCH_DATE" >> $GITHUB_OUTPUT
+          echo "patch_version=$PATCH_VERSION" >> $GITHUB_OUTPUT
+          python pipeline/aggregator.py             --input pipeline/raw_matches/latest.jsonl             --output apps/web/public/data/meta-snapshot.json             --patch-date "$PATCH_DATE"             --patch-version "$PATCH_VERSION"
+      # Step 3: Train / export Stage 2 model weights
+      - name: Train model weights
+        id: train
+        run: |
+          SEED_ONLY="false"
+          if [ "${{ github.event.inputs.force_retrain }}" = "true" ]; then
+            SEED_ONLY="false"
+          fi
+          python pipeline/train_model.py \
+            --input pipeline/raw_matches/latest.jsonl \
+            --output apps/web/public/data/model-weights.json \
+            --snapshot apps/web/public/data/meta-snapshot.json \
+            --seed-only "$SEED_ONLY"
+
+      # Step 4: Sync brawler/map catalog from BrawlAPI (no auth needed)
+      - name: Sync catalog (brawlers + maps)
+        run: |
+          python pipeline/sync_catalog.py \
+            --brawler-roles apps/web/src/data/brawler_roles.json \
+            --map-traits apps/web/src/data/map_traits.json \
+            --meta-snapshot apps/web/public/data/meta-snapshot.json
+
+      # Step 5: Validate outputs & commit if changed
+      - name: Validate JSON artifacts & size gates
+        run: |
+          echo "=== meta-snapshot.json ==="
+          python -c "
+import json, sys, gzip
+with open('apps/web/public/data/meta-snapshot.json') as f:
+    data = json.load(f)
+print(f'Schema: {data.get("schemaVersion")}')
+print(f'Generated: {data.get("generatedAt")}')
+print(f'Patch: {data.get("patchDate")}')
+print(f'Matches: {data.get("totalMatchesAnalyzed")}')
+print(f'Maps: {len(data.get("mapMeta", {}))}')
+size = len(gzip.compress(json.dumps(data, separators=(",",":")).encode()))
+kb = size / 1024
+print(f'Gzipped size: {kb:.1f} KB')
+if size > 512*1024:
+    print(f'::error:: meta-snapshot.json exceeds 500 KB gzipped ({{kb:.1f}} KB)')
+    sys.exit(1)
+"
+
+          echo "=== model-weights.json ==="
+          python -c "
+import json, gzip
+with open('apps/web/public/data/model-weights.json') as f:
+    data = json.load(f)
+print(f'Schema: {data.get("schemaVersion")}')
+print(f'Trained: {data.get("trainedAt")}')
+print(f'Brawler biases: {len(data.get("brawlerBias", {}))}')
+print(f'Map offsets: {len(data.get("mapBrawlerWeight", {}))}')
+size = len(gzip.compress(json.dumps(data, separators=(",",":")).encode()))
+kb = size / 1024
+print(f'Gzipped size: {kb:.1f} KB')
+if size > 256*1024:
+    print(f'::error:: model-weights.json exceeds 250 KB gzipped ({{kb:.1f}} KB)')
+    sys.exit(1)
+"
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Commit updated data files
+        run: |
+          CHANGED_FILES=()
+          for f in \
+            apps/web/public/data/meta-snapshot.json \
+            apps/web/public/data/model-weights.json \
+            apps/web/src/data/brawler_roles.json \
+            apps/web/src/data/map_traits.json; do
+            if ! git diff --quiet "$f"; then
+              CHANGED_FILES+=("$f")
+              git add "$f"
+            fi
+          done
+
+          if [ ${#CHANGED_FILES[@]} -gt 0 ]; then
+            PATCH_DATE="${{ steps.aggregate.outputs.patch_date }}"
+            git commit -m "chore: daily meta sync (patch $PATCH_DATE)
+
+Updated files:
+$(printf '"'"'  - %s\n'"'"' "${CHANGED_FILES[@]}")"
+            git push
+            echo "committed=true" >> $GITHUB_OUTPUT
+          else
+            echo "No changes to commit"
+            echo "committed=false" >> $GITHUB_OUTPUT
+          fi
+        id: commit
+
+      - name: Summary
+        run: |
+          echo "## Daily Meta Sync Complete"
+          echo ""
+          echo "**Patch Date:** ${{ steps.aggregate.outputs.patch_date }}"
+          echo "**Committed:** ${{ steps.commit.outputs.committed }}"
+          echo "**Workflow:** ${{ github.workflow }} #${{ github.run_number }}"
+          echo ""
+          echo "Artifacts updated:"
+          echo "- \`apps/web/public/data/meta-snapshot.json\`"
+          echo "- \`apps/web/public/data/model-weights.json\`"
+          echo "- \`apps/web/src/data/brawler_roles.json\`"
+          echo "- \`apps/web/src/data/map_traits.json\`"
+        if: always()

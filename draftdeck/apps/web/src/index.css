@@ -6,4 +6,58 @@
   body {
     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
+
+  /* Accessibility: Focus visible for keyboard navigation */
+  *:focus-visible {
+    outline: 2px solid theme('colors.blue.500');
+    outline-offset: 2px;
+  }
+
+  /* Remove default focus ring for mouse users, keep for keyboard */
+  *:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: more) {
+    :root {
+      --tw-border-opacity: 1;
+    }
+    .border-slate-700 {
+      border-color: theme('colors.slate.400');
+    }
+    .border-slate-800 {
+      border-color: theme('colors.slate.300');
+    }
+    .text-slate-300 {
+      color: theme('colors.white');
+    }
+    .text-slate-400 {
+      color: theme('colors.slate.200');
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Touch targets: minimum 44x44px for mobile */
+  @media (pointer: coarse) {
+    button,
+    [role="button"],
+    input,
+    select,
+    textarea {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
 }

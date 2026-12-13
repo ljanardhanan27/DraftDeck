@@ -19,8 +19,8 @@ npm run dev
 Open the URL printed by Vite (usually `http://localhost:5173`). You already have a working single-screen Draft Board with 24 Ranked brawlers, 8 iconic Ranked maps, live ban/pick scoring, and Brawlify portraits!
 
 ### 2. Wire Up Live `#PlayerTag` Lookups (Free)
-1. Create a free developer key at [developer.brawlstars.com](https://developer.brawlstars.com/) and whitelist RoyaleAPI's free static proxy IP: `45.79.218.79`.
-2. Deploy the Cloudflare Worker:
+1. Create a free developer key at [developer.brawlstars.com](https://developer.brawlstars.com/) with **rankings** + **battlelog** (player) scopes.
+2. Deploy the Cloudflare Worker (uses RoyaleAPI proxy for live player lookups):
    ```bash
    cd apps/worker
    npx wrangler login
@@ -30,9 +30,13 @@ Open the URL printed by Vite (usually `http://localhost:5173`). You already have
 3. Set `VITE_WORKER_URL` in Cloudflare Pages environment variables to your deployed Worker URL (e.g., `https://draftdeck-worker.<your-subdomain>.workers.dev`).
 
 ### 3. Enable Daily Auto-Meta Updates (Free via GitHub Actions)
+**Requires a second token** — the daily crawler uses the **official Supercell API** directly (not the proxy).
+
 1. Push this repo to a **public GitHub repository**.
-2. Go to **Settings → Secrets and variables → Actions** and add `BRAWL_API_TOKEN`.
-3. Enable the workflow in `.github/workflows/daily-meta-sync.yml` (runs daily at 04:00 UTC or manually via "Run workflow").
+2. Go to **Settings -> Secrets and variables -> Actions** and add **two secrets**:
+   - `SUPERCELL_API_TOKEN` — your Supercell developer key (scopes: rankings, battlelog) — **for the daily crawler**
+   - `BRAWL_API_TOKEN` — your Supercell developer key — **for the Cloudflare Worker** (can be the same key)
+3. The workflow `.github/workflows/daily-meta-sync.yml` runs daily at 03:00 UTC (or manually via "Run workflow").
 
 ---
 

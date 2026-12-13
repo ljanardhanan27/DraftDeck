@@ -256,6 +256,36 @@ export default function App() {
     [draft]
   );
 
+  // Number keys 1-6: quick lock pick slot (when in PICK mode and it's your turn)
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (actionMode !== 'PICK') return;
+      if (!pickCtx.activeTeam || pickCtx.activeTeam !== 'BLUE') return;
+
+      const slot = Number(event.key);
+      if (!Number.isInteger(slot) || slot < 1 || slot > 6) return;
+
+      const target = event.target;
+      if (target instanceof HTMLElement) {
+        const tag = target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
+          return;
+        }
+      }
+
+      // Map 1-6 to recommendation index (0-5)
+      const idx = slot - 1;
+      if (recommendations[idx]) {
+        event.preventDefault();
+        handleSelectBrawler(recommendations[idx].brawlerId);
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [actionMode, pickCtx.activeTeam, recommendations]);
+
   const filteredBrawlers = useMemo(() => {
     const q = query.trim().toLowerCase();
     return BRAWLER_LIST.filter((brawler) => {
@@ -1158,6 +1188,13 @@ export default function App() {
                 Enter
               </kbd>
               <span>lock</span>
+              {actionMode === 'PICK' && pickCtx.activeTeam === 'BLUE' && (
+                <span className="ml-2 flex items-center gap-1">
+                  <span className="mx-1 text-slate-500">|</span>
+                  <kbd className="rounded border border-slate-600 bg-slate-800 px-1.5 py-0.5">1-6</kbd>
+                  <span>lock slot</span>
+                </span>
+              )}
             </span>
           </div>
 
