@@ -1,4 +1,4 @@
-export type TeamSide = 'BLUE' | 'RED'; // BLUE = Your team, RED = Enemy team
+﻿export type TeamSide = 'BLUE' | 'RED'; // BLUE = Your team, RED = Enemy team
 export type DraftFormat = 'RANKED_1221' | 'ESPORTS_GLOBAL' | 'NO_BANS';
 export type RankTier = 'LOW' | 'MID' | 'HIGH'; // LOW: Bronze-Gold, MID: Diamond-Mythic, HIGH: Legendary-Masters+
 export type LaneRole = 'MID' | 'LANE' | 'FLEX';
@@ -53,6 +53,8 @@ export interface MapStaticMeta {
     bushDensity: 1 | 2 | 3 | 4 | 5;
     wallDensity: 1 | 2 | 3 | 4 | 5;
     waterPresence: 1 | 2 | 3 | 4 | 5;
+    /** Archetype affinity modifiers for this map (-0.2 to +0.2) */
+    archetypeAffinity?: Record<BrawlerArchetype, number>;
   };
 }
 
@@ -64,17 +66,35 @@ export interface BrawlerMapStat {
   games: number; // Raw match sample size
 }
 
+/** Trend data per brawler per map/tier */
+export interface BrawlerTrend {
+  deltaWR: number;        // recentWR - baselineWR
+  deltaPR: number;        // recentPR - baselinePR
+  gamesDelta: number;     // recentGames - baselineGames
+  recentGames: number;
+  baselineGames: number;
+  recentWR: number;
+  baselineWR: number;
+  recentPR: number;
+  baselinePR: number;
+}
+
 /** Compact JSON artifact committed to apps/web/public/data/meta-snapshot.json */
 export interface MetaSnapshot {
   schemaVersion: 1;
   generatedAt: string;
   patchDate: string;
+  patchVersion?: string; // e.g., "v58.182" (added in schemaVersion 1, optional for backward compat)
   totalMatchesAnalyzed: number;
+  postPatchMatches?: number; // Matches within 14 days of patchDate
+  changedBrawlers?: number[]; // Brawler IDs changed in latest patch
   mapMeta: Record<string, Record<RankTier, BrawlerMapStat[]>>;
   /** Empirical matchup deltas (winRate - 0.50), key "brawlerA:brawlerB" */
   counters: Record<string, { delta: number; games: number }>;
   /** Empirical ally synergy deltas (winRate - 0.50), key sorted "minId:maxId" */
   synergies: Record<string, { delta: number; games: number }>;
+  /** Week-over-week trend signals per map/tier/brawler */
+  trends?: Record<string, Record<RankTier, Record<number, BrawlerTrend>>>;
 }
 
 /** Stage 2 ML weights exported by pipeline/train_model.py */
@@ -190,6 +210,8 @@ export interface Recommendation {
     pickOrder: number;
     compBalance: number;
     personalization: number;
+    trend: number;
+    mapArchetype: number;
   };
 }
 

@@ -1,0 +1,70 @@
+﻿name: Weekly Backtest
+
+on:
+  schedule:
+    # Run weekly on Monday at 04:00 UTC
+    - cron: '"'"'0 4 * * 1'"'"'
+  workflow_dispatch:
+    inputs:
+      rank_tier:
+        description: '"'"'Rank tier to evaluate (HIGH, MID, LOW)'"'"'
+        required: false
+        type: string
+        default: '"'"'HIGH'"'"'
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHON_VERSION: '"'"'3.11'"'"'
+
+jobs:
+  backtest:
+    name: Backtest Draft Predictions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: '"'"'pip'"'"'
+          cache-dependency-path: |
+            pipeline/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r pipeline/requirements.txt
+
+      - name: Run backtest
+        id: backtest
+        run: |
+          python pipeline/backtest.py \
+            --input pipeline/raw_matches/latest.jsonl \
+            --snapshot apps/web/public/data/meta-snapshot.json \
+            --weights apps/web/public/data/model-weights.json \
+            --rank-tier "${{ github.event.inputs.rank_tier || '"'"'HIGH'"'"' }}"
+
+      - name: Upload backtest report
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-report
+          path: pipeline/backtest_report.json
+          retention-days: 14
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## Weekly Backtest Complete"
+          echo ""
+          echo "**Rank Tier:** ${{ github.event.inputs.rank_tier || '"'"'HIGH'"'"' }}"
+          echo "**Report:** pipeline/backtest_report.json"
+          echo ""
+          echo "Metrics logged to GitHub Actions step summary."

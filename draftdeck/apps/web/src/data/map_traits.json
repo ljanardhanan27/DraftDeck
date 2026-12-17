@@ -8,7 +8,18 @@
       "openness": 5,
       "bushDensity": 2,
       "wallDensity": 1,
-      "waterPresence": 3
+      "waterPresence": 3,
+      "archetypeAffinity": {
+        "SNIPER": 0.17,
+        "THROWER": -0.2,
+        "ASSASSIN": -0.1,
+        "TANK": -0.12,
+        "CONTROLLER": -0.08,
+        "TANK_COUNTER": 0.12,
+        "WALLBREAKER": -0.1,
+        "DAMAGE_DEALER": -0.03,
+        "SUPPORT": -0.02
+      }
     }
   },
   {
@@ -20,7 +31,18 @@
       "openness": 3,
       "bushDensity": 4,
       "wallDensity": 3,
-      "waterPresence": 1
+      "waterPresence": 1,
+      "archetypeAffinity": {
+        "SNIPER": -0.03,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.04,
+        "TANK": 0.02,
+        "CONTROLLER": 0.04,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": -0.01,
+        "SUPPORT": 0.02
+      }
     }
   },
   {
@@ -32,7 +54,18 @@
       "openness": 2,
       "bushDensity": 5,
       "wallDensity": 3,
-      "waterPresence": 1
+      "waterPresence": 1,
+      "archetypeAffinity": {
+        "SNIPER": -0.11,
+        "THROWER": 0.04,
+        "ASSASSIN": 0.11,
+        "TANK": 0.06,
+        "CONTROLLER": 0.08,
+        "TANK_COUNTER": -0.04,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": -0.03,
+        "SUPPORT": 0.04
+      }
     }
   },
   {
@@ -44,7 +77,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -56,7 +100,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -68,7 +123,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -80,7 +146,18 @@
       "openness": 4,
       "bushDensity": 2,
       "wallDensity": 2,
-      "waterPresence": 1
+      "waterPresence": 1,
+      "archetypeAffinity": {
+        "SNIPER": 0.1,
+        "THROWER": -0.1,
+        "ASSASSIN": -0.07,
+        "TANK": -0.07,
+        "CONTROLLER": -0.06,
+        "TANK_COUNTER": 0.06,
+        "WALLBREAKER": -0.05,
+        "DAMAGE_DEALER": -0.02,
+        "SUPPORT": -0.02
+      }
     }
   },
   {
@@ -92,7 +169,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 4,
-      "waterPresence": 1
+      "waterPresence": 1,
+      "archetypeAffinity": {
+        "SNIPER": -0.02,
+        "THROWER": 0.06,
+        "ASSASSIN": 0.0,
+        "TANK": 0.03,
+        "CONTROLLER": 0.02,
+        "TANK_COUNTER": -0.02,
+        "WALLBREAKER": 0.05,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -104,7 +192,18 @@
       "openness": 4,
       "bushDensity": 2,
       "wallDensity": 2,
-      "waterPresence": 4
+      "waterPresence": 4,
+      "archetypeAffinity": {
+        "SNIPER": 0.1,
+        "THROWER": -0.1,
+        "ASSASSIN": -0.07,
+        "TANK": -0.07,
+        "CONTROLLER": -0.06,
+        "TANK_COUNTER": 0.06,
+        "WALLBREAKER": -0.05,
+        "DAMAGE_DEALER": -0.02,
+        "SUPPORT": -0.02
+      }
     }
   },
   {
@@ -116,7 +215,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -128,7 +238,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -140,7 +261,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -152,7 +284,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -164,7 +307,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -176,7 +330,18 @@
       "openness": 4,
       "bushDensity": 3,
       "wallDensity": 2,
-      "waterPresence": 1
+      "waterPresence": 1,
+      "archetypeAffinity": {
+        "SNIPER": 0.07,
+        "THROWER": -0.1,
+        "ASSASSIN": -0.03,
+        "TANK": -0.05,
+        "CONTROLLER": -0.02,
+        "TANK_COUNTER": 0.06,
+        "WALLBREAKER": -0.05,
+        "DAMAGE_DEALER": -0.01,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -188,7 +353,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -200,7 +376,18 @@
       "openness": 3,
       "bushDensity": 2,
       "wallDensity": 4,
-      "waterPresence": 1
+      "waterPresence": 1,
+      "archetypeAffinity": {
+        "SNIPER": 0.01,
+        "THROWER": 0.06,
+        "ASSASSIN": -0.04,
+        "TANK": 0.01,
+        "CONTROLLER": -0.02,
+        "TANK_COUNTER": -0.02,
+        "WALLBREAKER": 0.05,
+        "DAMAGE_DEALER": -0.01,
+        "SUPPORT": -0.02
+      }
     }
   },
   {
@@ -212,7 +399,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -224,7 +422,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -236,7 +445,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -248,7 +468,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -260,7 +491,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -272,7 +514,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -284,7 +537,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -296,7 +560,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -308,7 +583,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -320,7 +606,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -332,7 +629,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -344,7 +652,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -356,7 +675,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -368,7 +698,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -380,7 +721,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -392,7 +744,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -404,7 +767,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -416,7 +790,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -428,7 +813,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -440,7 +836,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -452,7 +859,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -464,7 +882,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -476,7 +905,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -488,7 +928,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -500,7 +951,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -512,7 +974,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -524,7 +997,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -536,7 +1020,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -548,7 +1043,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -560,7 +1066,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -572,7 +1089,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -584,7 +1112,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -596,7 +1135,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -608,7 +1158,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -620,7 +1181,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -632,7 +1204,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -644,7 +1227,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -656,7 +1250,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -668,7 +1273,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -680,7 +1296,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -692,7 +1319,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -704,7 +1342,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -716,7 +1365,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -728,7 +1388,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -740,7 +1411,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -752,7 +1434,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -764,7 +1457,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -776,7 +1480,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -788,7 +1503,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -800,7 +1526,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -812,7 +1549,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   },
   {
@@ -824,7 +1572,18 @@
       "openness": 3,
       "bushDensity": 3,
       "wallDensity": 3,
-      "waterPresence": 2
+      "waterPresence": 2,
+      "archetypeAffinity": {
+        "SNIPER": 0.0,
+        "THROWER": 0.0,
+        "ASSASSIN": 0.0,
+        "TANK": 0.0,
+        "CONTROLLER": 0.0,
+        "TANK_COUNTER": 0.0,
+        "WALLBREAKER": 0.0,
+        "DAMAGE_DEALER": 0.0,
+        "SUPPORT": 0.0
+      }
     }
   }
 ]
