@@ -2,16 +2,16 @@
 
 on:
   schedule:
-    # Run daily at 03:00 UTC (after most regions'"'"' daily reset)
-    - cron: '"'"'0 3 * * *'"'"'
+    # Run daily at 03:00 UTC (after most regions' daily reset)
+    - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       patch_version:
-        description: '"'"'Supercell patch version (e.g., v58.182) - optional, for manual runs after balance changes'"'"'
+        description: 'Supercell patch version (e.g., v58.182) - optional, for manual runs after balance changes'
         required: false
         type: string
       force_retrain:
-        description: '"'"'Force model retraining even with sufficient data'"'"'
+        description: 'Force model retraining even with sufficient data'
         required: false
         type: boolean
         default: false
@@ -23,7 +23,7 @@ permissions:
 env:
   # Configured in GitHub repository Settings -> Secrets -> Actions
   SUPERCELL_API_TOKEN: ${{ secrets.SUPERCELL_API_TOKEN }}
-  PYTHON_VERSION: '"'"'3.11'"'"'
+  PYTHON_VERSION: '3.11'
 
 jobs:
   sync-meta:
@@ -41,9 +41,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: '"'"'pip'"'"'
-          cache-dependency-path: |
-            pipeline/requirements.txt
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
 
       - name: Install Python dependencies
         run: |
@@ -51,7 +50,7 @@ jobs:
           pip install -r pipeline/requirements.txt
 
       - name: Verify API token
-        if: env.SUPERCELL_API_TOKEN == '"'"'"
+        if: env.SUPERCELL_API_TOKEN == ''
         run: |
           echo "::error::SUPERCELL_API_TOKEN secret not configured. Add it in Settings -> Secrets -> Actions"
           exit 1
@@ -77,7 +76,6 @@ jobs:
       - name: Aggregate meta snapshot
         id: aggregate
         run: |
-        run: |
           PATCH_DATE="${{ github.event.inputs.patch_version || 'auto' }}"
           PATCH_VERSION="${{ github.event.inputs.patch_version }}"
           if [ "$PATCH_DATE" = "auto" ]; then
@@ -97,7 +95,12 @@ with open('pipeline/raw_matches/latest.jsonl') as f:
           fi
           echo "patch_date=$PATCH_DATE" >> $GITHUB_OUTPUT
           echo "patch_version=$PATCH_VERSION" >> $GITHUB_OUTPUT
-          python pipeline/aggregator.py             --input pipeline/raw_matches/latest.jsonl             --output apps/web/public/data/meta-snapshot.json             --patch-date "$PATCH_DATE"             --patch-version "$PATCH_VERSION"
+          python pipeline/aggregator.py \
+            --input pipeline/raw_matches/latest.jsonl \
+            --output apps/web/public/data/meta-snapshot.json \
+            --patch-date "$PATCH_DATE" \
+            --patch-version "$PATCH_VERSION"
+
       # Step 3: Train / export Stage 2 model weights
       - name: Train model weights
         id: train
@@ -137,7 +140,7 @@ size = len(gzip.compress(json.dumps(data, separators=(",",":")).encode()))
 kb = size / 1024
 print(f'Gzipped size: {kb:.1f} KB')
 if size > 512*1024:
-    print(f'::error:: meta-snapshot.json exceeds 500 KB gzipped ({{kb:.1f}} KB)')
+    print(f'::error:: meta-snapshot.json exceeds 500 KB gzipped ({kb:.1f} KB)')
     sys.exit(1)
 "
 
@@ -150,13 +153,17 @@ print(f'Schema: {data.get("schemaVersion")}')
 print(f'Trained: {data.get("trainedAt")}')
 print(f'Brawler biases: {len(data.get("brawlerBias", {}))}')
 print(f'Map offsets: {len(data.get("mapBrawlerWeight", {}))}')
+print(f'Synergy embeddings: {len(data.get("synergyEmbeddings", {}))}')
+print(f'Counter attack embeddings: {len(data.get("counterAttackEmbeddings", {}))}')
+print(f'Counter defense embeddings: {len(data.get("counterDefenseEmbeddings", {}))}')
 size = len(gzip.compress(json.dumps(data, separators=(",",":")).encode()))
 kb = size / 1024
 print(f'Gzipped size: {kb:.1f} KB')
 if size > 256*1024:
-    print(f'::error:: model-weights.json exceeds 250 KB gzipped ({{kb:.1f}} KB)')
+    print(f'::error:: model-weights.json exceeds 250 KB gzipped ({kb:.1f} KB)')
     sys.exit(1)
 "
+
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
@@ -181,7 +188,7 @@ if size > 256*1024:
             git commit -m "chore: daily meta sync (patch $PATCH_DATE)
 
 Updated files:
-$(printf '"'"'  - %s\n'"'"' "${CHANGED_FILES[@]}")"
+$(printf '  - %s\n' "${CHANGED_FILES[@]}")"
             git push
             echo "committed=true" >> $GITHUB_OUTPUT
           else
